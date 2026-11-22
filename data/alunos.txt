@@ -1,0 +1,25 @@
+12
+0 Amarildo_da_Silva_Chagas_Júnior Ciencia_da_Computacao 3
+1 Ana_Beatriz_Sotero_Mendonça Ciencia_da_Computacao 3
+2 Antonio_Kassio_Aragão_da_Cunha Ciencia_da_Computacao 3
+3 Breno_Daniel_Barboza_Ribeiro Ciencia_da_Computacao 3
+4 Eduardo_Bandeira_Oliveira Ciencia_da_Computacao 3
+5 Gabriel_Soares_Colares Ciencia_da_Computacao 3
+6 Júlia_Collier_dos_Santos Ciencia_da_Computacao 3
+7 Júlio_César_Sampaio_Maricaua Ciencia_da_Computacao 3
+8 Luiz_Pablo_Bezerra_da_Silva Ciencia_da_Computacao 3
+9 Marcus_Vinícius_Bastos_de_Siqueira Ciencia_da_Computacao 3
+10 Raimundo_Nonato_Carvalho_de_Araujo Ciencia_da_Computacao 3
+11 Victoria_Yasmim_Miranda_Maciel Ciencia_da_Computacao 3
+0 programacao grafos algoritmos engenharia pesquisa
+1 programacao dados inteligencia artificial pesquisa
+2 redes seguranca programacao sistemas distribuidos
+3 grafos algoritmos competicao programacao matematica
+4 banco dados web programacao projetos
+5 programacao grafos cplusplus algoritmos pesquisa
+6 design web acessibilidade interfaces pesquisa
+7 programacao competicao grafos algoritmos sistemas
+8 mobile redes algoritmos pesquisa desenvolvimento
+9 inteligencia artificial dados algoritmos pesquisa
+10 sistemas operacionais redes seguranca programacao
+11 design mobile acessibilidade interfaces programacao

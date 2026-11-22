@@ -1,0 +1,8 @@
+4 3
+AED1 Algoritmos_e_Estruturas_de_Dados_I
+AED2 Algoritmos_e_Estruturas_de_Dados_II
+EDA Estrutura_de_Dados_Avancada
+PAA Projeto_e_Analise_de_Algoritmos
+AED1 AED2
+AED2 EDA
+EDA PAA
