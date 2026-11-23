@@ -10,8 +10,8 @@ std::vector<int> distance; //nome generico
 
 int main() {
     distance.assign(3, -1);
-    union_find uf(3);
-    uf.union_set(0, 1);
-    std::puts(distance[0] == -1 && uf.is_same_set(0, 1) ? "test_header_union_find: OK" : "FALHOU");
+    UnionFind uf(3);
+    uf.UnionSet(0, 1);
+    std::puts(distance[0] == -1 && uf.IsSameSet(0, 1) ? "test_header_union_find: OK" : "FALHOU");
     return 0;
 }

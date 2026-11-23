@@ -12,9 +12,17 @@
 
 #include <vector>
 
-class union_find {
+class UnionFind {
+private:
+    std::vector<int> p;     // p[i] = pai de i (p[i] == i significa que i é raiz)
+    std::vector<int> rank;  // limite superior da altura da árvore (só vale nas raízes)
+    std::vector<int> sz;    // tamanho do conjunto (só vale nas raízes)
+    int n;
+    int components;         // número de conjuntos disjuntos
+    int largest;            // tamanho do maior conjunto
+
 public:
-    explicit union_find(int _n) {
+    explicit UnionFind(int _n) {
         n = _n;
         p.assign(n, 0);
         rank.assign(n, 0);
@@ -26,17 +34,17 @@ public:
         }
     }
 
-    int find_set(int i) { return p[i] == i ? i : p[i] = find_set(p[i]); }
+    int FindSet(int i) { return p[i] == i ? i : p[i] = FindSet(p[i]); }
 
-    bool is_same_set(int i, int j) {
-        return find_set(i) == find_set(j);
+    bool IsSameSet(int i, int j) {
+        return FindSet(i) == FindSet(j);
     }
 
     // adaptação: devolve bool (true se juntou, false se já estavam juntos)
-    bool union_set(int i, int j) {
-        if (!is_same_set(i, j)) {
-            int x = find_set(i);
-            int y = find_set(j);
+    bool UnionSet(int i, int j) {
+        if (!IsSameSet(i, j)) {
+            int x = FindSet(i);
+            int y = FindSet(j);
             if (rank[x] > rank[y]) {
                 p[y] = x;
                 sz[x] += sz[y];                         // adaptação: tamanho fica na nova raiz
@@ -55,17 +63,9 @@ public:
         return false;                                   // adaptação: nada muda
     }
 
-    int set_size(int i) { return sz[find_set(i)]; }     // adaptação: tamanho da comunidade de i
-    int num_sets() const { return components; }         // adaptação: número de comunidades
-    int largest_set() const { return largest; }         // adaptação: tamanho da maior
-
-private:
-    std::vector<int> p;     // p[i] = pai de i (p[i] == i significa que i é raiz)
-    std::vector<int> rank;  // limite superior da altura da árvore (só vale nas raízes)
-    std::vector<int> sz;    // tamanho do conjunto (só vale nas raízes)
-    int n;
-    int components;         // número de conjuntos disjuntos
-    int largest;            // tamanho do maior conjunto
+    int SetSize(int i) { return sz[FindSet(i)]; }       // adaptação: tamanho da comunidade de i
+    int NumSets() const { return components; }          // adaptação: número de comunidades
+    int LargestSet() const { return largest; }          // adaptação: tamanho da maior
 };
 
 #endif
