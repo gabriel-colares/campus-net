@@ -21,3 +21,13 @@ add_executable(teste_aritmetica tests/teste_aritmetica.cpp)
 target_link_libraries(teste_aritmetica PRIVATE campusnet_core)
 target_compile_options(teste_aritmetica PRIVATE -UNDEBUG)
 add_test(NAME teste_aritmetica COMMAND teste_aritmetica)
+
+add_executable(teste_union_find tests/teste_union_find.cpp)
+target_link_libraries(teste_union_find PRIVATE campusnet_core)
+target_compile_options(teste_union_find PRIVATE -UNDEBUG)
+add_test(NAME teste_union_find COMMAND teste_union_find)
+
+add_executable(teste_header_union_find tests/teste_header_union_find.cpp)
+target_link_libraries(teste_header_union_find PRIVATE campusnet_core)
+target_compile_options(teste_header_union_find PRIVATE -UNDEBUG)
+add_test(NAME teste_header_union_find COMMAND teste_header_union_find)
