@@ -31,3 +31,8 @@ add_executable(teste_header_union_find tests/teste_header_union_find.cpp)
 target_link_libraries(teste_header_union_find PRIVATE campusnet_core)
 target_compile_options(teste_header_union_find PRIVATE -UNDEBUG)
 add_test(NAME teste_header_union_find COMMAND teste_header_union_find)
+
+add_executable(teste_merge_sort tests/teste_merge_sort.cpp)
+target_link_libraries(teste_merge_sort PRIVATE campusnet_core)
+target_compile_options(teste_merge_sort PRIVATE -UNDEBUG)
+add_test(NAME teste_merge_sort COMMAND teste_merge_sort)
