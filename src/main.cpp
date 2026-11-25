@@ -1,9 +1,19 @@
 #include <iostream>
 
+#include "menu.hpp"
+
 int main()
 {
-  std::cout << "CampusNet - Rede Social Acadêmica" << std::endl;
-  std::cout << "Menu em desenvolvimento." << std::endl;
+  std::cout << "CampusNet - Rede Social Acadêmica\n";
 
-  return 0;
+  while (true)
+  {
+    int opcao = menu();
+    if (opcao == 0)
+    {
+      return 0;
+    }
+
+    std::cout << "RF" << opcao << " em desenvolvimento.\n";
+  }
 }
