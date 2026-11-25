@@ -12,7 +12,10 @@ add_library(campusnet_core STATIC
 
 target_include_directories(campusnet_core PUBLIC include)
 
-add_executable(CampusNet src/main.cpp)
+add_executable(CampusNet
+  src/main.cpp
+  src/menu.cpp
+)
 target_link_libraries(CampusNet PRIVATE campusnet_core)
 
 enable_testing()
