@@ -8,8 +8,8 @@ add_compile_options(-Wall -Wextra)
 
 add_library(campusnet_core STATIC
   src/aritmetica.cpp
+  src/inversions.cpp
 )
-
 target_include_directories(campusnet_core PUBLIC include)
 
 add_executable(CampusNet src/main.cpp)
