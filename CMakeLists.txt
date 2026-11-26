@@ -43,4 +43,7 @@ target_link_libraries(teste_inversions PRIVATE campusnet_core)
 target_compile_options(teste_inversions PRIVATE -UNDEBUG)
 add_test(NAME teste_inversions COMMAND teste_inversions)
 
-
+add_executable(teste_schedule tests/teste_schedule.cpp)
+target_link_libraries(teste_schedule PRIVATE campusnet_core)
+target_compile_options(teste_schedule PRIVATE -UNDEBUG)
+add_test(NAME teste_schedule COMMAND teste_schedule)
