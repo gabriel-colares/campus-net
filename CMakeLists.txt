@@ -9,6 +9,7 @@ add_compile_options(-Wall -Wextra)
 add_library(campusnet_core STATIC
   src/aritmetica.cpp
   src/inversions.cpp
+  src/schedule.cpp
 )
 target_include_directories(campusnet_core PUBLIC include)
 
@@ -41,3 +42,5 @@ add_executable(teste_inversions tests/teste_inversions.cpp)
 target_link_libraries(teste_inversions PRIVATE campusnet_core)
 target_compile_options(teste_inversions PRIVATE -UNDEBUG)
 add_test(NAME teste_inversions COMMAND teste_inversions)
+
+
