@@ -8,8 +8,9 @@ add_compile_options(-Wall -Wextra)
 
 add_library(campusnet_core STATIC
   src/aritmetica.cpp
+  src/inversions.cpp
+  src/schedule.cpp
 )
-
 target_include_directories(campusnet_core PUBLIC include)
 
 add_executable(CampusNet
@@ -34,3 +35,19 @@ add_executable(teste_header_union_find tests/teste_header_union_find.cpp)
 target_link_libraries(teste_header_union_find PRIVATE campusnet_core)
 target_compile_options(teste_header_union_find PRIVATE -UNDEBUG)
 add_test(NAME teste_header_union_find COMMAND teste_header_union_find)
+
+add_executable(teste_merge_sort tests/teste_merge_sort.cpp)
+target_link_libraries(teste_merge_sort PRIVATE campusnet_core)
+target_compile_options(teste_merge_sort PRIVATE -UNDEBUG)
+add_test(NAME teste_merge_sort COMMAND teste_merge_sort)
+
+add_executable(teste_inversions tests/teste_inversions.cpp)
+target_link_libraries(teste_inversions PRIVATE campusnet_core)
+target_compile_options(teste_inversions PRIVATE -UNDEBUG)
+add_test(NAME teste_inversions COMMAND teste_inversions)
+
+add_executable(teste_schedule tests/teste_schedule.cpp)
+target_link_libraries(teste_schedule PRIVATE campusnet_core)
+target_compile_options(teste_schedule PRIVATE -UNDEBUG)
+add_test(NAME teste_schedule COMMAND teste_schedule)
+
