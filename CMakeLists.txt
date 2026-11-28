@@ -10,7 +10,9 @@ add_library(campusnet_core STATIC
   src/aritmetica.cpp
   src/inversions.cpp
   src/schedule.cpp
+  src/influence.cpp
 )
+
 target_include_directories(campusnet_core PUBLIC include)
 
 add_executable(CampusNet src/main.cpp)
