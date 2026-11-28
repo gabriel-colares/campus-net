@@ -48,3 +48,7 @@ target_link_libraries(teste_schedule PRIVATE campusnet_core)
 target_compile_options(teste_schedule PRIVATE -UNDEBUG)
 add_test(NAME teste_schedule COMMAND teste_schedule)
 
+add_executable(teste_heap tests/teste_heap.cpp)
+target_link_libraries(teste_heap PRIVATE campusnet_core)
+target_compile_options(teste_heap PRIVATE -UNDEBUG)
+add_test(NAME teste_heap COMMAND teste_heap)
