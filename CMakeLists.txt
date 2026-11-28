@@ -54,3 +54,8 @@ add_executable(teste_heap tests/teste_heap.cpp)
 target_link_libraries(teste_heap PRIVATE campusnet_core)
 target_compile_options(teste_heap PRIVATE -UNDEBUG)
 add_test(NAME teste_heap COMMAND teste_heap)
+
+add_executable(teste_influence tests/teste_influence.cpp)
+target_link_libraries(teste_influence PRIVATE campusnet_core)
+target_compile_options(teste_influence PRIVATE -UNDEBUG)
+add_test(NAME teste_influence COMMAND teste_influence)
