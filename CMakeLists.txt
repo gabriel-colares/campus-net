@@ -11,6 +11,13 @@ add_library(campusnet_core STATIC
   src/inversions.cpp
   src/schedule.cpp
   src/influence.cpp
+  src/arquivo.cpp
+  src/leitores.cpp
+  src/leitores/alunos.cpp
+  src/leitores/relacoes.cpp
+  src/leitores/grade.cpp
+  src/leitores/eventos.cpp
+  src/leitores/rankings.cpp
 )
 
 target_include_directories(campusnet_core PUBLIC include)
