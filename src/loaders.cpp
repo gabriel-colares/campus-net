@@ -4,6 +4,7 @@
 
 #include "loaders.hpp"
 
+#include <climits>
 #include <fstream>
 #include <sstream>
 
@@ -11,7 +12,11 @@
 
 namespace {
 
-// Converte o texto inteiro em int (sem sinal de sobra, sem letras). Aceita "-".
+// Maior número de alunos aceito: evita alocar memória demais com um alunos.txt
+// corrompido (o enunciado pede testes com pelo menos 10^5 alunos).
+const int kMaxStudents = 10000000;
+
+// Converte o texto inteiro em int (sem letras, sem estourar o int). Aceita "-".
 bool ParseInt(const std::string& text, int& value) {
     if (text.empty() || text.size() > 10) {
         return false;
@@ -27,6 +32,7 @@ bool ParseInt(const std::string& text, int& value) {
     for (; i < text.size(); ++i) {
         if (text[i] < '0' || text[i] > '9') return false;
         result = result * 10 + (text[i] - '0');
+        if (result > INT_MAX) return false;
     }
     value = static_cast<int>(negative ? -result : result);
     return true;
@@ -69,6 +75,11 @@ bool LoadStudentCount(const std::string& path, int& n, std::string& error) {
         int value;
         if (t.size() != 1 || !ParseInt(t[0], value) || value < 0) {
             error = Where(path, lineNumber) + "esperado o número de alunos";
+            return false;
+        }
+        if (value > kMaxStudents) {
+            error = Where(path, lineNumber) + "número de alunos acima do limite (" +
+                    std::to_string(kMaxStudents) + ")";
             return false;
         }
         n = value;

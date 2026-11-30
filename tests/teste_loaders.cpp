@@ -38,6 +38,8 @@ int main() {
     // 3. Arquivos inválidos são recusados com mensagem, sem alterar a saída.
     assert(!LoadStudentCount("nao_existe.txt", n, error) && n == 12);
     assert(!LoadStudentCount(Write("t_alunos.txt", "doze\n"), n, error));
+    assert(!LoadStudentCount(Write("t_alunos2.txt", "9999999999\n"), n, error));  // estoura int
+    assert(!LoadStudentCount(Write("t_alunos3.txt", "2147483647\n"), n, error));  // acima do limite
     RelationsData bad;
     assert(!LoadRelations(Write("t_rel1.txt", "A 0 9 2026-01-01\n"), 3, bad, error));  // id fora
     assert(error.find("linha 1") != std::string::npos);

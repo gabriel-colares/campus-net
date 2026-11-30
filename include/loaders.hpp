@@ -25,7 +25,7 @@ struct RelationsData {
     std::vector<Follow> follows;          // linhas "S"
 };
 
-// Lê só a primeira linha de alunos.txt (número de alunos n).
+// Lê só a primeira linha de alunos.txt (número de alunos n, de 0 a 10^7).
 bool LoadStudentCount(const std::string& path, int& n, std::string& error);
 
 // Lê relacoes.txt. Ids devem estar em 0..n-1 e datas em AAAA-MM-DD.
