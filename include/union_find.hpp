@@ -34,13 +34,22 @@ public:
         }
     }
 
+    // Devolve a raiz (representante) da comunidade de i, com compressão de caminho:
+    // na volta da recursão, cada nó do caminho passa a apontar direto para a raiz.
+    // Invariante: p[i] é sempre um ancestral de i na mesma árvore.
+    // Complexidade: O(α(n)) amortizado. A recursão tem no máximo lg n níveis,
+    // porque a união por rank limita a altura da árvore.
     int FindSet(int i) { return p[i] == i ? i : p[i] = FindSet(p[i]); }
 
     bool IsSameSet(int i, int j) {
         return FindSet(i) == FindSet(j);
     }
 
+    // Junta as comunidades de i e j (união por rank).
     // adaptação: devolve bool (true se juntou, false se já estavam juntos)
+    // Invariante: o rank de uma raiz é um limite superior da altura da sua árvore,
+    // e uma árvore de rank r tem pelo menos 2^r alunos (logo, rank <= lg n).
+    // Complexidade: O(α(n)) amortizado (duas buscas + O(1)).
     bool UnionSet(int i, int j) {
         if (!IsSameSet(i, j)) {
             int x = FindSet(i);
