@@ -11,6 +11,7 @@ add_library(campusnet_core STATIC
   src/inversions.cpp
   src/schedule.cpp
   src/influence.cpp
+  src/communities.cpp
 )
 
 target_include_directories(campusnet_core PUBLIC include)
