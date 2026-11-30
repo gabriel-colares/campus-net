@@ -40,7 +40,7 @@ int main() {
     std::istringstream in5b("50\n\n");
     std::ostringstream out5b;
     RunInfluence(in5b, out5b, kData);
-    assert(Has(out5b.str(), "mostrando todos os 12"));
+    assert(Has(out5b.str(), "mostrando todos os 12") && Has(out5b.str(), "Top-12 alunos"));
 
     // RF7: agenda máxima.
     std::ostringstream out7;
@@ -56,6 +56,7 @@ int main() {
     assert(Has(s8, "alunos 0 e 1: 45 (de no máximo 45 pares)"));
     assert(Has(s8, "alunos 0 e 2: 0"));
     assert(Has(s8, "alunos 0 e 3: 9"));
+    assert(Has(s8, "Conferência por força bruta: 45 (confere)"));
 
     // Pasta de dados inexistente: mensagem de erro, sem travar.
     std::istringstream empty("");

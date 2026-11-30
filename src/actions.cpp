@@ -46,6 +46,10 @@ bool LoadNetwork(std::ostream& out, const std::string& dataDir, int& n, Relation
         out << "Erro: " << error << '\n';
         return false;
     }
+    if (n == 0) {
+        out << "Não há alunos cadastrados em alunos.txt.\n";
+        return false;
+    }
     return true;
 }
 
@@ -117,6 +121,7 @@ void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDi
     }
     if (k > n) {
         out << "K maior que o número de alunos: mostrando todos os " << n << ".\n";
+        k = n;
     }
 
     InfluenceRanking ranking(CountFollowers(n, data.follows), k);
@@ -187,6 +192,10 @@ void RunRankings(std::istream& in, std::ostream& out, const std::string& dataDir
         out << "Erro: " << error << '\n';
         return;
     }
+    if (n == 0) {
+        out << "Não há alunos cadastrados em alunos.txt.\n";
+        return;
+    }
     std::string line;
     while (AskLine(in, out, "\nDois alunos para comparar (x y), ou Enter para voltar: ", line) &&
            !line.empty()) {
@@ -207,5 +216,8 @@ void RunRankings(std::istream& in, std::ostream& out, const std::string& dataDir
         long long size = static_cast<long long>(rankings[x].size());
         out << "Inversões entre os alunos " << x << " e " << y << ": " << inversions
             << " (de no máximo " << size * (size - 1) / 2 << " pares)\n";
+        long long brute = RankingInversionsBruteForce(rankings[x], rankings[y]);
+        out << "Conferência por força bruta: " << brute
+            << (brute == inversions ? " (confere)" : " (NÃO confere)") << '\n';
     }
 }
