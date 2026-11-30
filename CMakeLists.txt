@@ -11,6 +11,7 @@ add_library(campusnet_core STATIC
   src/inversions.cpp
   src/schedule.cpp
   src/influence.cpp
+  src/communities.cpp
   src/arquivo.cpp
   src/leitores.cpp
   src/leitores/alunos.cpp
@@ -69,3 +70,8 @@ add_executable(teste_influence tests/teste_influence.cpp)
 target_link_libraries(teste_influence PRIVATE campusnet_core)
 target_compile_options(teste_influence PRIVATE -UNDEBUG)
 add_test(NAME teste_influence COMMAND teste_influence)
+
+add_executable(teste_communities tests/teste_communities.cpp)
+target_link_libraries(teste_communities PRIVATE campusnet_core)
+target_compile_options(teste_communities PRIVATE -UNDEBUG)
+add_test(NAME teste_communities COMMAND teste_communities)
