@@ -12,6 +12,7 @@ add_library(campusnet_core STATIC
   src/schedule.cpp
   src/influence.cpp
   src/communities.cpp
+  src/loaders.cpp
 )
 
 target_include_directories(campusnet_core PUBLIC include)
