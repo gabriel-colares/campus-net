@@ -1,0 +1,211 @@
+// actions.cpp
+// Ver actions.hpp.
+// Autor: Eduardo Bandeira
+
+#include "actions.hpp"
+
+#include <sstream>
+#include <vector>
+
+#include "communities.hpp"
+#include "influence.hpp"
+#include "inversions.hpp"
+#include "loaders.hpp"
+#include "schedule.hpp"
+
+namespace {
+
+// Mostra o prompt e lê uma linha. Devolve false se a entrada terminar.
+bool AskLine(std::istream& in, std::ostream& out, const std::string& prompt, std::string& line) {
+    out << prompt;
+    if (!std::getline(in, line)) {
+        out << '\n';
+        return false;
+    }
+    if (!line.empty() && line.back() == '\r') line.pop_back();
+    return true;
+}
+
+// Lê exatamente dois inteiros da linha.
+bool ParseTwoInts(const std::string& line, int& a, int& b) {
+    std::istringstream s(line);
+    std::string extra;
+    return static_cast<bool>(s >> a >> b) && !(s >> extra);
+}
+
+bool ParseOneInt(const std::string& line, int& a) {
+    std::istringstream s(line);
+    std::string extra;
+    return static_cast<bool>(s >> a) && !(s >> extra);
+}
+
+bool LoadNetwork(std::ostream& out, const std::string& dataDir, int& n, RelationsData& data) {
+    std::string error;
+    if (!LoadStudentCount(dataDir + "/alunos.txt", n, error) ||
+        !LoadRelations(dataDir + "/relacoes.txt", n, data, error)) {
+        out << "Erro: " << error << '\n';
+        return false;
+    }
+    return true;
+}
+
+// "1 comunidade", "2 comunidades".
+std::string Count(int value, const std::string& singular, const std::string& plural) {
+    return std::to_string(value) + " " + (value == 1 ? singular : plural);
+}
+
+std::string TwoDigits(int value) {
+    return (value < 10 ? "0" : "") + std::to_string(value);
+}
+
+// Minutos desde 00:00 em "HH:MM".
+std::string Clock(int minutes) {
+    return TwoDigits(minutes / 60) + ":" + TwoDigits(minutes % 60);
+}
+
+void PrintTopK(std::ostream& out, const std::vector<int>& ids, const InfluenceRanking& r) {
+    for (std::size_t i = 0; i < ids.size(); ++i) {
+        out << "  " << i + 1 << ". aluno " << ids[i] << " ("
+            << Count(r.Followers(ids[i]), "seguidor", "seguidores") << ")\n";
+    }
+}
+
+}  // namespace
+
+void RunCommunities(std::istream& in, std::ostream& out, const std::string& dataDir) {
+    int n;
+    RelationsData data;
+    if (!LoadNetwork(out, dataDir, n, data)) return;
+
+    CommunityTracker tracker(n, data.friendships);
+    out << "\nEvolução das comunidades (" << n << " alunos):\n";
+    if (tracker.Reports().empty()) {
+        out << "  Nenhuma amizade registrada.\n";
+    }
+    for (const MonthReport& r : tracker.Reports()) {
+        out << "  " << r.year << "-" << TwoDigits(r.month) << ": "
+            << Count(r.communities, "comunidade", "comunidades") << ", a maior com "
+            << Count(r.largest, "aluno", "alunos") << '\n';
+    }
+    out << "Ao final: " << Count(tracker.NumCommunities(), "comunidade", "comunidades")
+        << "; a maior com " << Count(tracker.LargestCommunity(), "aluno", "alunos") << ".\n";
+
+    std::string line;
+    while (AskLine(in, out, "\nDois alunos para consultar (x y), ou Enter para voltar: ", line) &&
+           !line.empty()) {
+        int x, y;
+        if (!ParseTwoInts(line, x, y) || x < 0 || x >= n || y < 0 || y >= n) {
+            out << "Entrada inválida: digite dois ids entre 0 e " << n - 1 << ".\n";
+            continue;
+        }
+        out << (tracker.SameCommunity(x, y) ? "Sim" : "Não") << ": os alunos " << x << " e " << y
+            << (tracker.SameCommunity(x, y) ? " estão" : " não estão") << " na mesma comunidade.\n";
+    }
+}
+
+void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDir) {
+    int n;
+    RelationsData data;
+    if (!LoadNetwork(out, dataDir, n, data)) return;
+
+    std::string line;
+    int k = 0;
+    while (true) {
+        if (!AskLine(in, out, "\nQuantos alunos mostrar (K)? ", line)) return;
+        if (ParseOneInt(line, k) && k > 0) break;
+        out << "K deve ser um inteiro maior que zero.\n";
+    }
+    if (k > n) {
+        out << "K maior que o número de alunos: mostrando todos os " << n << ".\n";
+    }
+
+    InfluenceRanking ranking(CountFollowers(n, data.follows), k);
+    out << "Top-" << k << " alunos mais influentes:\n";
+    PrintTopK(out, ranking.CurrentTopK(), ranking);
+
+    while (AskLine(in, out,
+                   "\n[s x y] x passa a seguir y, [r] ranking completo, Enter para voltar: ", line) &&
+           !line.empty()) {
+        std::istringstream s(line);
+        std::string command;
+        s >> command;
+        if (command == "r") {
+            std::vector<int> followers(n);
+            for (int i = 0; i < n; ++i) followers[i] = ranking.Followers(i);
+            out << "Ranking completo (heapsort):\n";
+            std::vector<int> all = FullRanking(followers);
+            PrintTopK(out, all, ranking);
+        } else if (command == "s") {
+            int x, y;
+            std::string extra;
+            if (!(s >> x >> y) || (s >> extra) || x < 0 || x >= n || y < 0 || y >= n) {
+                out << "Use: s x y, com ids entre 0 e " << n - 1 << ".\n";
+                continue;
+            }
+            if (x == y) {
+                out << "Um aluno não pode seguir a si mesmo.\n";
+                continue;
+            }
+            bool already = false;
+            for (const Follow& f : data.follows) {
+                if (f.follower == x && f.followed == y) already = true;
+            }
+            if (already) {
+                out << "O aluno " << x << " já segue o aluno " << y << ".\n";
+                continue;
+            }
+            data.follows.push_back({x, y});
+            ranking.AddFollower(y);
+            out << "Novo Top-" << k << ":\n";
+            PrintTopK(out, ranking.CurrentTopK(), ranking);
+        } else {
+            out << "Opção inválida.\n";
+        }
+    }
+}
+
+void RunSchedule(std::ostream& out, const std::string& dataDir) {
+    std::vector<Event> events;
+    std::string error;
+    if (!LoadEvents(dataDir + "/eventos.txt", events, error)) {
+        out << "Erro: " << error << '\n';
+        return;
+    }
+    std::vector<Event> chosen = SelectMaxEvents(events);
+    out << "\nAgenda máxima: " << chosen.size() << " de " << events.size() << " eventos\n";
+    for (const Event& e : chosen) {
+        out << "  " << Clock(e.start) << "-" << Clock(e.end) << "  " << e.name << '\n';
+    }
+}
+
+void RunRankings(std::istream& in, std::ostream& out, const std::string& dataDir) {
+    int n;
+    std::string error;
+    std::vector<std::vector<std::string>> rankings;
+    if (!LoadStudentCount(dataDir + "/alunos.txt", n, error) ||
+        !LoadRankings(dataDir + "/rankings.txt", n, rankings, error)) {
+        out << "Erro: " << error << '\n';
+        return;
+    }
+    std::string line;
+    while (AskLine(in, out, "\nDois alunos para comparar (x y), ou Enter para voltar: ", line) &&
+           !line.empty()) {
+        int x, y;
+        if (!ParseTwoInts(line, x, y) || x < 0 || x >= n || y < 0 || y >= n) {
+            out << "Entrada inválida: digite dois ids entre 0 e " << n - 1 << ".\n";
+            continue;
+        }
+        if (rankings[x].empty() || rankings[y].empty()) {
+            out << "O aluno " << (rankings[x].empty() ? x : y) << " não tem ranking.\n";
+            continue;
+        }
+        long long inversions = 0;
+        if (!RankingInversions(rankings[x], rankings[y], inversions)) {
+            out << "Os rankings dos alunos " << x << " e " << y << " não têm os mesmos itens.\n";
+            continue;
+        }
+        long long size = static_cast<long long>(rankings[x].size());
+        out << "Inversões entre os alunos " << x << " e " << y << ": " << inversions
+            << " (de no máximo " << size * (size - 1) / 2 << " pares)\n";
+    }
+}

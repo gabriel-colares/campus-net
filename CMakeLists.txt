@@ -13,8 +13,8 @@ add_library(campusnet_core STATIC
   src/influence.cpp
   src/communities.cpp
   src/loaders.cpp
+  src/actions.cpp
 )
-
 target_include_directories(campusnet_core PUBLIC include)
 
 add_executable(CampusNet
