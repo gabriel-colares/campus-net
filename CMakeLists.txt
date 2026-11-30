@@ -8,6 +8,10 @@ add_compile_options(-Wall -Wextra)
 
 add_library(campusnet_core STATIC
   src/aritmetica.cpp
+  src/inversions.cpp
+  src/schedule.cpp
+  src/influence.cpp
+  src/communities.cpp
 )
 
 target_include_directories(campusnet_core PUBLIC include)
@@ -24,3 +28,43 @@ add_executable(teste_aritmetica tests/teste_aritmetica.cpp)
 target_link_libraries(teste_aritmetica PRIVATE campusnet_core)
 target_compile_options(teste_aritmetica PRIVATE -UNDEBUG)
 add_test(NAME teste_aritmetica COMMAND teste_aritmetica)
+
+add_executable(teste_union_find tests/teste_union_find.cpp)
+target_link_libraries(teste_union_find PRIVATE campusnet_core)
+target_compile_options(teste_union_find PRIVATE -UNDEBUG)
+add_test(NAME teste_union_find COMMAND teste_union_find)
+
+add_executable(teste_header_union_find tests/teste_header_union_find.cpp)
+target_link_libraries(teste_header_union_find PRIVATE campusnet_core)
+target_compile_options(teste_header_union_find PRIVATE -UNDEBUG)
+add_test(NAME teste_header_union_find COMMAND teste_header_union_find)
+
+add_executable(teste_merge_sort tests/teste_merge_sort.cpp)
+target_link_libraries(teste_merge_sort PRIVATE campusnet_core)
+target_compile_options(teste_merge_sort PRIVATE -UNDEBUG)
+add_test(NAME teste_merge_sort COMMAND teste_merge_sort)
+
+add_executable(teste_inversions tests/teste_inversions.cpp)
+target_link_libraries(teste_inversions PRIVATE campusnet_core)
+target_compile_options(teste_inversions PRIVATE -UNDEBUG)
+add_test(NAME teste_inversions COMMAND teste_inversions)
+
+add_executable(teste_schedule tests/teste_schedule.cpp)
+target_link_libraries(teste_schedule PRIVATE campusnet_core)
+target_compile_options(teste_schedule PRIVATE -UNDEBUG)
+add_test(NAME teste_schedule COMMAND teste_schedule)
+
+add_executable(teste_heap tests/teste_heap.cpp)
+target_link_libraries(teste_heap PRIVATE campusnet_core)
+target_compile_options(teste_heap PRIVATE -UNDEBUG)
+add_test(NAME teste_heap COMMAND teste_heap)
+
+add_executable(teste_influence tests/teste_influence.cpp)
+target_link_libraries(teste_influence PRIVATE campusnet_core)
+target_compile_options(teste_influence PRIVATE -UNDEBUG)
+add_test(NAME teste_influence COMMAND teste_influence)
+
+add_executable(teste_communities tests/teste_communities.cpp)
+target_link_libraries(teste_communities PRIVATE campusnet_core)
+target_compile_options(teste_communities PRIVATE -UNDEBUG)
+add_test(NAME teste_communities COMMAND teste_communities)
