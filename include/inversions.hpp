@@ -27,4 +27,9 @@ bool RankingInversions(const std::vector<std::string>& a,
                        const std::vector<std::string>& b,
                        long long& inversions);
 
+// Mesma contagem por força bruta, comparando as posições de todos os pares.
+// Pré-condição: RankingInversions(a, b, ...) devolveu true. Complexidade: Θ(n²).
+long long RankingInversionsBruteForce(const std::vector<std::string>& a,
+                                      const std::vector<std::string>& b);
+
 #endif

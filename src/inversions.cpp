@@ -92,3 +92,18 @@ bool RankingInversions(const std::vector<std::string>& a,
     inversions = CountInversions(seq);
     return true;
 }
+
+long long RankingInversionsBruteForce(const std::vector<std::string>& a,
+                                      const std::vector<std::string>& b) {
+    // posição em a de cada item de b, procurando item por item (sem std::map)
+    std::vector<int> seq(b.size());
+    for (std::size_t k = 0; k < b.size(); ++k) {
+        for (std::size_t i = 0; i < a.size(); ++i) {
+            if (a[i] == b[k]) {
+                seq[k] = static_cast<int>(i);
+                break;
+            }
+        }
+    }
+    return CountInversionsBruteForce(seq);
+}

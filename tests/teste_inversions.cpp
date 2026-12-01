@@ -19,6 +19,7 @@ int main() {
     // 2. Uma troca de vizinhos: 1 inversão.
     std::vector<std::string> swap1{"AED1", "EDA", "AED2", "PAA"};
     assert(RankingInversions(a, swap1, inv) && inv == 1);
+    assert(RankingInversionsBruteForce(a, swap1) == 1 && RankingInversionsBruteForce(a, rev) == 6);
 
     // 3. Entradas inválidas são recusadas e não alteram o resultado.
     inv = 99;
