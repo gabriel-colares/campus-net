@@ -82,3 +82,8 @@ target_link_libraries(teste_actions PRIVATE campusnet_core)
 target_compile_options(teste_actions PRIVATE -UNDEBUG)
 target_compile_definitions(teste_actions PRIVATE CAMPUSNET_DATA_DIR="${CMAKE_SOURCE_DIR}/data")
 add_test(NAME teste_actions COMMAND teste_actions)
+
+add_executable(teste_benchmark tests/teste_benchmark.cpp)
+target_link_libraries(teste_benchmark PRIVATE campusnet_core)
+target_compile_options(teste_benchmark PRIVATE -UNDEBUG)
+add_test(NAME teste_benchmark COMMAND teste_benchmark)
