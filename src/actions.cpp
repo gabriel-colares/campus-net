@@ -39,14 +39,21 @@ bool ParseOneInt(const std::string& line, int& a) {
     return static_cast<bool>(s >> a) && !(s >> extra);
 }
 
-bool LoadNetwork(std::ostream& out, const std::string& dataDir, int& n, RelationsData& data) {
+// "Gabriel Soares Colares (5)": nome do aluno seguido do id.
+std::string Student(const std::vector<std::string>& names, int id) {
+    return names[id] + " (" + std::to_string(id) + ")";
+}
+
+// Lê os nomes de alunos.txt e as relações; n = names.size().
+bool LoadNetwork(std::ostream& out, const std::string& dataDir, std::vector<std::string>& names,
+                 RelationsData& data) {
     std::string error;
-    if (!LoadStudentCount(dataDir + "/alunos.txt", n, error) ||
-        !LoadRelations(dataDir + "/relacoes.txt", n, data, error)) {
+    if (!LoadStudentNames(dataDir + "/alunos.txt", names, error) ||
+        !LoadRelations(dataDir + "/relacoes.txt", static_cast<int>(names.size()), data, error)) {
         out << "Erro: " << error << '\n';
         return false;
     }
-    if (n == 0) {
+    if (names.empty()) {
         out << "Não há alunos cadastrados em alunos.txt.\n";
         return false;
     }
@@ -67,19 +74,21 @@ std::string Clock(int minutes) {
     return TwoDigits(minutes / 60) + ":" + TwoDigits(minutes % 60);
 }
 
-void PrintTopK(std::ostream& out, const std::vector<int>& ids, const InfluenceRanking& r) {
+void PrintTopK(std::ostream& out, const std::vector<int>& ids, const InfluenceRanking& r,
+               const std::vector<std::string>& names) {
     for (std::size_t i = 0; i < ids.size(); ++i) {
-        out << "  " << i + 1 << ". aluno " << ids[i] << " ("
-            << Count(r.Followers(ids[i]), "seguidor", "seguidores") << ")\n";
+        out << "  " << i + 1 << ". " << Student(names, ids[i]) << " - "
+            << Count(r.Followers(ids[i]), "seguidor", "seguidores") << '\n';
     }
 }
 
 }  // namespace
 
 void RunCommunities(std::istream& in, std::ostream& out, const std::string& dataDir) {
-    int n;
+    std::vector<std::string> names;
     RelationsData data;
-    if (!LoadNetwork(out, dataDir, n, data)) return;
+    if (!LoadNetwork(out, dataDir, names, data)) return;
+    int n = static_cast<int>(names.size());
 
     CommunityTracker tracker(n, data.friendships);
     out << "\nEvolução das comunidades (" << n << " alunos):\n";
@@ -102,15 +111,17 @@ void RunCommunities(std::istream& in, std::ostream& out, const std::string& data
             out << "Entrada inválida: digite dois ids entre 0 e " << n - 1 << ".\n";
             continue;
         }
-        out << (tracker.SameCommunity(x, y) ? "Sim" : "Não") << ": os alunos " << x << " e " << y
-            << (tracker.SameCommunity(x, y) ? " estão" : " não estão") << " na mesma comunidade.\n";
+        bool same = tracker.SameCommunity(x, y);
+        out << (same ? "Sim" : "Não") << ": " << Student(names, x) << " e " << Student(names, y)
+            << (same ? " estão" : " não estão") << " na mesma comunidade.\n";
     }
 }
 
 void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDir) {
-    int n;
+    std::vector<std::string> names;
     RelationsData data;
-    if (!LoadNetwork(out, dataDir, n, data)) return;
+    if (!LoadNetwork(out, dataDir, names, data)) return;
+    int n = static_cast<int>(names.size());
 
     std::string line;
     int k = 0;
@@ -126,7 +137,7 @@ void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDi
 
     InfluenceRanking ranking(CountFollowers(n, data.follows), k);
     out << "Top-" << k << " alunos mais influentes:\n";
-    PrintTopK(out, ranking.CurrentTopK(), ranking);
+    PrintTopK(out, ranking.CurrentTopK(), ranking, names);
 
     while (AskLine(in, out,
                    "\n[s x y] x passa a seguir y, [r] ranking completo, Enter para voltar: ", line) &&
@@ -139,7 +150,7 @@ void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDi
             for (int i = 0; i < n; ++i) followers[i] = ranking.Followers(i);
             out << "Ranking completo (heapsort):\n";
             std::vector<int> all = FullRanking(followers);
-            PrintTopK(out, all, ranking);
+            PrintTopK(out, all, ranking, names);
         } else if (command == "s") {
             int x, y;
             std::string extra;
@@ -156,13 +167,14 @@ void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDi
                 if (f.follower == x && f.followed == y) already = true;
             }
             if (already) {
-                out << "O aluno " << x << " já segue o aluno " << y << ".\n";
+                out << Student(names, x) << " já segue " << Student(names, y) << ".\n";
                 continue;
             }
             data.follows.push_back({x, y});
             ranking.AddFollower(y);
+            out << Student(names, x) << " agora segue " << Student(names, y) << ".\n";
             out << "Novo Top-" << k << ":\n";
-            PrintTopK(out, ranking.CurrentTopK(), ranking);
+            PrintTopK(out, ranking.CurrentTopK(), ranking, names);
         } else {
             out << "Opção inválida.\n";
         }
@@ -184,14 +196,15 @@ void RunSchedule(std::ostream& out, const std::string& dataDir) {
 }
 
 void RunRankings(std::istream& in, std::ostream& out, const std::string& dataDir) {
-    int n;
+    std::vector<std::string> names;
     std::string error;
     std::vector<std::vector<std::string>> rankings;
-    if (!LoadStudentCount(dataDir + "/alunos.txt", n, error) ||
-        !LoadRankings(dataDir + "/rankings.txt", n, rankings, error)) {
+    if (!LoadStudentNames(dataDir + "/alunos.txt", names, error) ||
+        !LoadRankings(dataDir + "/rankings.txt", static_cast<int>(names.size()), rankings, error)) {
         out << "Erro: " << error << '\n';
         return;
     }
+    int n = static_cast<int>(names.size());
     if (n == 0) {
         out << "Não há alunos cadastrados em alunos.txt.\n";
         return;
@@ -205,16 +218,18 @@ void RunRankings(std::istream& in, std::ostream& out, const std::string& dataDir
             continue;
         }
         if (rankings[x].empty() || rankings[y].empty()) {
-            out << "O aluno " << (rankings[x].empty() ? x : y) << " não tem ranking.\n";
+            out << Student(names, rankings[x].empty() ? x : y) << " não tem ranking.\n";
             continue;
         }
         long long inversions = 0;
         if (!RankingInversions(rankings[x], rankings[y], inversions)) {
-            out << "Os rankings dos alunos " << x << " e " << y << " não têm os mesmos itens.\n";
+            out << "Os rankings de " << Student(names, x) << " e " << Student(names, y)
+                << " não têm os mesmos itens.\n";
             continue;
         }
         long long size = static_cast<long long>(rankings[x].size());
-        out << "Inversões entre os alunos " << x << " e " << y << ": " << inversions
+        out << "Inversões entre " << Student(names, x) << " e " << Student(names, y) << ": "
+            << inversions
             << " (de no máximo " << size * (size - 1) / 2 << " pares)\n";
         long long brute = RankingInversionsBruteForce(rankings[x], rankings[y]);
         out << "Conferência por força bruta: " << brute
