@@ -14,6 +14,7 @@ add_library(campusnet_core STATIC
   src/communities.cpp
   src/loaders.cpp
   src/actions.cpp
+  src/benchmark.cpp
 )
 target_include_directories(campusnet_core PUBLIC include)
 
