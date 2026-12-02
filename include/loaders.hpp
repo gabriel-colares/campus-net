@@ -1,6 +1,6 @@
 // loaders.hpp
 // Leitura e validação dos arquivos usados pelo RF4, RF5, RF7 e RF8:
-// alunos.txt (só a quantidade), relacoes.txt, eventos.txt e rankings.txt.
+// alunos.txt (quantidade e nomes), relacoes.txt, eventos.txt e rankings.txt.
 // Arquivo malformado é recusado com uma mensagem que indica o arquivo e a linha,
 // sem encerrar o programa.
 // Autor: Eduardo Bandeira
@@ -27,6 +27,13 @@ struct RelationsData {
 
 // Lê só a primeira linha de alunos.txt (número de alunos n, de 0 a 10^7).
 bool LoadStudentCount(const std::string& path, int& n, std::string& error);
+
+// Lê n e as n linhas "id nome curso periodo" de alunos.txt; names[id] recebe o
+// nome com '_' trocado por espaço. Id fora de 0..n-1, repetido ou faltando é erro.
+// As n linhas de perfil que vêm depois não são lidas aqui (são do RF6).
+// Complexidade: O(n).
+bool LoadStudentNames(const std::string& path, std::vector<std::string>& names,
+                      std::string& error);
 
 // Lê relacoes.txt. Ids devem estar em 0..n-1 e datas em AAAA-MM-DD.
 // Complexidade: O(m), m = número de linhas.

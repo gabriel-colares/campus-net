@@ -57,16 +57,10 @@ std::vector<std::string> Tokens(const std::string& line) {
 
 bool ValidId(int id, int n) { return id >= 0 && id < n; }
 
-}  // namespace
-
-bool LoadStudentCount(const std::string& path, int& n, std::string& error) {
-    std::ifstream file(path);
-    if (!file) {
-        error = "não foi possível abrir " + path;
-        return false;
-    }
+// Lê a primeira linha não vazia de file como o número de alunos.
+bool ReadStudentCount(std::ifstream& file, const std::string& path, int& lineNumber, int& n,
+                      std::string& error) {
     std::string line;
-    int lineNumber = 0;
     while (std::getline(file, line)) {
         ++lineNumber;
         TrimCarriageReturn(line);
@@ -87,6 +81,67 @@ bool LoadStudentCount(const std::string& path, int& n, std::string& error) {
     }
     error = path + " está vazio";
     return false;
+}
+
+}  // namespace
+
+bool LoadStudentCount(const std::string& path, int& n, std::string& error) {
+    std::ifstream file(path);
+    if (!file) {
+        error = "não foi possível abrir " + path;
+        return false;
+    }
+    int lineNumber = 0;
+    return ReadStudentCount(file, path, lineNumber, n, error);
+}
+
+bool LoadStudentNames(const std::string& path, std::vector<std::string>& names,
+                      std::string& error) {
+    std::ifstream file(path);
+    if (!file) {
+        error = "não foi possível abrir " + path;
+        return false;
+    }
+    int lineNumber = 0, n = 0;
+    if (!ReadStudentCount(file, path, lineNumber, n, error)) return false;
+
+    std::vector<std::string> result(n);
+    std::vector<bool> seen(n, false);
+    int read = 0;
+    std::string line;
+    while (read < n && std::getline(file, line)) {
+        ++lineNumber;
+        TrimCarriageReturn(line);
+        std::vector<std::string> t = Tokens(line);
+        if (t.empty()) continue;
+        int id, period;
+        if (t.size() != 4 || !ParseInt(t[0], id) || !ParseInt(t[3], period)) {
+            error = Where(path, lineNumber) + "esperado \"id nome curso periodo\"";
+            return false;
+        }
+        if (!ValidId(id, n)) {
+            error = Where(path, lineNumber) + "aluno fora do intervalo 0.." + std::to_string(n - 1);
+            return false;
+        }
+        if (seen[id]) {
+            error = Where(path, lineNumber) + "aluno " + std::to_string(id) + " repetido";
+            return false;
+        }
+        seen[id] = true;
+        std::string name = t[1];
+        for (char& c : name) {
+            if (c == '_') c = ' ';
+        }
+        result[id] = name;
+        ++read;
+    }
+    if (read < n) {
+        error = path + ": a primeira linha indica " + std::to_string(n) + " alunos, mas há " +
+                std::to_string(read);
+        return false;
+    }
+    names = result;
+    return true;
 }
 
 bool LoadRelations(const std::string& path, int n, RelationsData& data, std::string& error) {
