@@ -6,11 +6,21 @@
 //
 // Os elementos são ids em [0, n). Validar os ids é responsabilidade de quem chama (leitor de arquivos).
 // Linhas marcadas com "adaptação" não estão no vídeo: foram acrescentadas para o RF4.
+// Linhas marcadas com "adaptação (E2)" criam os modos que o experimento E2 compara:
+// ingênuo (sem rank e sem compressão), só união por rank, e rank + compressão de caminho.
+// Os modos sem rank/compressão seguem CLRS 3ª ed., seção 21.3 (heurísticas de union-find).
 
 #ifndef UNION_FIND_HPP
 #define UNION_FIND_HPP
 
 #include <vector>
+
+// adaptação (E2): qual versão do union-find usar. O RF4 usa sempre a completa.
+enum class UnionFindMode {
+    Naive,                 // liga uma raiz na outra sem critério e não comprime
+    ByRank,                // união por rank, sem compressão de caminho
+    ByRankWithCompression  // união por rank + compressão de caminho (versão do vídeo)
+};
 
 class UnionFind {
 private:
@@ -20,10 +30,18 @@ private:
     int n;
     int components;         // número de conjuntos disjuntos
     int largest;            // tamanho do maior conjunto
+    UnionFindMode mode;     // adaptação (E2): versão usada
+
+    // Busca do vídeo, com compressão de caminho: na volta da recursão, cada nó
+    // do caminho passa a apontar direto para a raiz.
+    // A recursão tem no máximo lg n níveis, porque a união por rank limita a altura.
+    int FindWithCompression(int i) { return p[i] == i ? i : p[i] = FindWithCompression(p[i]); }
 
 public:
-    explicit UnionFind(int _n) {
+    // adaptação (E2): o modo é opcional; sem ele, fica a versão completa (a do RF4).
+    explicit UnionFind(int _n, UnionFindMode _mode = UnionFindMode::ByRankWithCompression) {
         n = _n;
+        mode = _mode;                       // adaptação (E2)
         p.assign(n, 0);
         rank.assign(n, 0);
         sz.assign(n, 1);                    // adaptação: cada comunidade começa com 1 aluno
@@ -34,27 +52,40 @@ public:
         }
     }
 
-    // Devolve a raiz (representante) da comunidade de i, com compressão de caminho:
-    // na volta da recursão, cada nó do caminho passa a apontar direto para a raiz.
+    // Devolve a raiz (representante) da comunidade de i.
     // Invariante: p[i] é sempre um ancestral de i na mesma árvore.
-    // Complexidade: O(α(n)) amortizado. A recursão tem no máximo lg n níveis,
-    // porque a união por rank limita a altura da árvore.
-    int FindSet(int i) { return p[i] == i ? i : p[i] = FindSet(p[i]); }
+    // Complexidade: O(α(n)) amortizado com rank + compressão; O(lg n) só com rank;
+    // O(n) no ingênuo, em que a árvore pode virar uma lista.
+    int FindSet(int i) {
+        if (mode == UnionFindMode::ByRankWithCompression) {
+            return FindWithCompression(i);
+        }
+        // adaptação (E2): sem compressão, sobe até a raiz com um laço. No ingênuo a
+        // altura pode chegar a n, e a recursão estouraria a pilha com n = 10^5.
+        while (p[i] != i) {
+            i = p[i];
+        }
+        return i;
+    }
 
     bool IsSameSet(int i, int j) {
         return FindSet(i) == FindSet(j);
     }
 
-    // Junta as comunidades de i e j (união por rank).
+    // Junta as comunidades de i e j (união por rank, exceto no modo ingênuo).
     // adaptação: devolve bool (true se juntou, false se já estavam juntos)
     // Invariante: o rank de uma raiz é um limite superior da altura da sua árvore,
     // e uma árvore de rank r tem pelo menos 2^r alunos (logo, rank <= lg n).
-    // Complexidade: O(α(n)) amortizado (duas buscas + O(1)).
+    // Complexidade: duas buscas + O(1), ou seja, o custo do FindSet do modo.
     bool UnionSet(int i, int j) {
         if (!IsSameSet(i, j)) {
             int x = FindSet(i);
             int y = FindSet(j);
-            if (rank[x] > rank[y]) {
+            if (mode == UnionFindMode::Naive) {           // adaptação (E2): sem rank,
+                p[x] = y;                                 // a raiz de i fica sempre
+                sz[y] += sz[x];                           // embaixo da raiz de j
+                if (sz[y] > largest) largest = sz[y];
+            } else if (rank[x] > rank[y]) {
                 p[y] = x;
                 sz[x] += sz[y];                         // adaptação: tamanho fica na nova raiz
                 if (sz[x] > largest) largest = sz[x];   // adaptação: atualiza a maior

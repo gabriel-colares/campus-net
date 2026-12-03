@@ -23,6 +23,9 @@ int main() {
     RelationsData rel;
     assert(LoadRelations(kData + "/relacoes.txt", n, rel, error));
     assert(rel.friendships.size() == 11 && rel.follows.size() == 13);
+    std::vector<std::string> names;
+    assert(LoadStudentNames(kData + "/alunos.txt", names, error) && names.size() == 12);
+    assert(names[5] == "Gabriel Soares Colares" && names[11] == "Victoria Yasmim Miranda Maciel");
     std::vector<int> f = CountFollowers(n, rel.follows);
     assert(f[2] == 3 && f[5] == 5 && f[7] == 4 && f[11] == 1 && f[0] == 0);
     std::vector<Event> ev;
@@ -40,6 +43,14 @@ int main() {
     assert(!LoadStudentCount(Write("t_alunos.txt", "doze\n"), n, error));
     assert(!LoadStudentCount(Write("t_alunos2.txt", "9999999999\n"), n, error));  // estoura int
     assert(!LoadStudentCount(Write("t_alunos3.txt", "2147483647\n"), n, error));  // acima do limite
+    std::vector<std::string> nm;
+    assert(LoadStudentNames(Write("t_nomes1.txt", "2\n1 Bia CC 3\n0 Ana_Luz CC 1\n0 perfil\n"), nm, error));
+    assert(nm.size() == 2 && nm[0] == "Ana Luz" && nm[1] == "Bia");          // ordem livre, '_' vira espaço
+    assert(!LoadStudentNames(Write("t_nomes2.txt", "2\n0 Ana CC 1\n"), nm, error));           // falta aluno
+    assert(!LoadStudentNames(Write("t_nomes3.txt", "2\n0 Ana CC 1\n0 Bia CC 3\n"), nm, error));  // repetido
+    assert(!LoadStudentNames(Write("t_nomes4.txt", "1\n0 Ana CC\n"), nm, error));             // falta período
+    assert(!LoadStudentNames(Write("t_nomes5.txt", "1\n7 Ana CC 1\n"), nm, error));           // id fora
+    assert(nm.size() == 2);                                                   // erro não altera
     RelationsData bad;
     assert(!LoadRelations(Write("t_rel1.txt", "A 0 9 2026-01-01\n"), 3, bad, error));  // id fora
     assert(error.find("linha 1") != std::string::npos);

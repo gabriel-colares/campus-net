@@ -3,13 +3,32 @@
 #include <string>
 
 #include "actions.hpp"
+#include "benchmark.hpp"
 #include "leitores.hpp"
 #include "menu.hpp"
+
+#ifdef _WIN32
+// Só para o terminal do Windows mostrar acentos (ver main).
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX  // o g++ do MinGW já define
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 // Uso: CampusNet [pasta_dos_dados]   (padrão: data)
 int main(int argc, char* argv[])
 {
   std::string dataDir = argc > 1 ? argv[1] : "data";
+
+#ifdef _WIN32
+  // Os textos e os nomes em alunos.txt estão em UTF-8; sem isto o terminal do
+  // Windows mostra "Acad├¬mica" em vez de "Acadêmica".
+  SetConsoleOutputCP(CP_UTF8);
+  SetConsoleCP(CP_UTF8);
+#endif
 
   std::cout << "CampusNet - Rede Social Acadêmica\n";
 
@@ -47,6 +66,10 @@ int main(int argc, char* argv[])
         break;
       case 8:
         RunRankings(std::cin, std::cout, dataDir);
+        break;
+      case 9:
+        // RF9: E1, E2 e E4 (Eduardo); o E3 (LCS) entra depois em RunBenchmark
+        RunBenchmark("benchmark.csv", std::cout);
         break;
       default:
         std::cout << "RF" << opcao << " em desenvolvimento.\n";

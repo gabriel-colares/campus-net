@@ -5,6 +5,7 @@
 #include "union_find.hpp"
 #include <cassert>
 #include <cstdio>
+#include <cstdlib>
 
 int main() {
     // 1. A classe precisa ser usável de fora (construtor e métodos públicos).
@@ -37,6 +38,35 @@ int main() {
     // 6. Caso-limite: nenhum aluno.
     UnionFind vazio(0);
     assert(vazio.NumSets() == 0 && vazio.LargestSet() == 0);
+
+    // 7. E2: os três modos precisam dar as mesmas comunidades.
+    const int n = 2000;
+    UnionFind naive(n, UnionFindMode::Naive);
+    UnionFind byRank(n, UnionFindMode::ByRank);
+    UnionFind full(n, UnionFindMode::ByRankWithCompression);
+    std::srand(7);
+    for (int op = 0; op < 5000; ++op) {
+        int a = std::rand() % n;
+        int b = std::rand() % n;
+        bool joined = naive.UnionSet(a, b);
+        assert(byRank.UnionSet(a, b) == joined && full.UnionSet(a, b) == joined);
+        assert(naive.NumSets() == full.NumSets() && byRank.NumSets() == full.NumSets());
+        assert(naive.LargestSet() == full.LargestSet() && byRank.LargestSet() == full.LargestSet());
+        int c = std::rand() % n;
+        int d = std::rand() % n;
+        bool same = full.IsSameSet(c, d);
+        assert(naive.IsSameSet(c, d) == same && byRank.IsSameSet(c, d) == same);
+    }
+
+    // 8. Pior caso do ingênuo: uniões em sequência viram uma lista de altura n.
+    //    Com o laço no FindSet, n = 10^5 não estoura a pilha.
+    const int big = 100000;
+    UnionFind chain(big, UnionFindMode::Naive);
+    for (int i = 0; i + 1 < big; ++i) {
+        chain.UnionSet(i, i + 1);
+    }
+    assert(chain.NumSets() == 1 && chain.LargestSet() == big);
+    assert(chain.IsSameSet(0, big - 1));
 
     std::puts("test_union_find: OK");
     return 0;

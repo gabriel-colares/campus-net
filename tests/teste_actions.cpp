@@ -21,7 +21,7 @@ int main() {
     assert(Has(s4, "2026-02: 10 comunidades, a maior com 3 alunos"));
     assert(Has(s4, "2026-04: 7 comunidades, a maior com 6 alunos"));
     assert(Has(s4, "2026-08: 1 comunidade, a maior com 12 alunos"));
-    assert(Has(s4, "Sim: os alunos 0 e 11"));
+    assert(Has(s4, "Sim: Amarildo da Silva Chagas Júnior (0) e Victoria Yasmim Miranda Maciel (11) estão"));
     assert(Has(s4, "Entrada inválida"));
 
     // RF5: Top-3, novo seguidor e ranking completo.
@@ -30,9 +30,10 @@ int main() {
     RunInfluence(in5, out5, kData);
     std::string s5 = out5.str();
     assert(Has(s5, "K deve ser um inteiro maior que zero"));
-    assert(Has(s5, "1. aluno 5 (5 seguidores)") && Has(s5, "2. aluno 7 (4 seguidores)"));
-    assert(Has(s5, "3. aluno 2 (3 seguidores)"));
-    assert(Has(s5, "já segue"));                   // 0 já segue 2 no arquivo
+    assert(Has(s5, "1. Gabriel Soares Colares (5) - 5 seguidores"));
+    assert(Has(s5, "2. Júlio César Sampaio Maricaua (7) - 4 seguidores"));
+    assert(Has(s5, "3. Antonio Kassio Aragão da Cunha (2) - 3 seguidores"));
+    assert(Has(s5, "Amarildo da Silva Chagas Júnior (0) já segue Antonio Kassio Aragão da Cunha (2)"));
     assert(Has(s5, "não pode seguir a si mesmo"));
     assert(Has(s5, "Ranking completo"));
 
@@ -53,9 +54,9 @@ int main() {
     std::ostringstream out8;
     RunRankings(in8, out8, kData);
     std::string s8 = out8.str();
-    assert(Has(s8, "alunos 0 e 1: 45 (de no máximo 45 pares)"));
-    assert(Has(s8, "alunos 0 e 2: 0"));
-    assert(Has(s8, "alunos 0 e 3: 9"));
+    assert(Has(s8, "Inversões entre Amarildo da Silva Chagas Júnior (0) e Ana Beatriz Sotero Mendonça (1): 45 (de no máximo 45 pares)"));
+    assert(Has(s8, "Antonio Kassio Aragão da Cunha (2): 0"));
+    assert(Has(s8, "Breno Daniel Barboza Ribeiro (3): 9"));
     assert(Has(s8, "Conferência por força bruta: 45 (confere)"));
 
     // Pasta de dados inexistente: mensagem de erro, sem travar.
