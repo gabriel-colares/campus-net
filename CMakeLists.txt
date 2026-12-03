@@ -16,6 +16,8 @@ add_library(campusnet_core STATIC
   src/actions.cpp
   src/benchmark.cpp
   src/arquivo.cpp
+  src/grafo.cpp
+  src/componentes.cpp
   src/leitores.cpp
   src/leitores/alunos.cpp
   src/leitores/relacoes.cpp
@@ -94,3 +96,14 @@ add_executable(teste_benchmark tests/teste_benchmark.cpp)
 target_link_libraries(teste_benchmark PRIVATE campusnet_core)
 target_compile_options(teste_benchmark PRIVATE -UNDEBUG)
 add_test(NAME teste_benchmark COMMAND teste_benchmark)
+
+add_executable(teste_grafos_campus tests/teste_grafos_campus.cpp)
+target_link_libraries(teste_grafos_campus PRIVATE campusnet_core)
+target_compile_options(teste_grafos_campus PRIVATE -UNDEBUG)
+add_test(NAME teste_grafos_campus COMMAND teste_grafos_campus
+  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+
+add_executable(teste_componentes tests/teste_componentes.cpp)
+target_link_libraries(teste_componentes PRIVATE campusnet_core)
+target_compile_options(teste_componentes PRIVATE -UNDEBUG)
+add_test(NAME teste_componentes COMMAND teste_componentes)

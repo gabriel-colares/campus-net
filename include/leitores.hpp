@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "arquivo.hpp"
+#include "grafo.hpp"
 #include "indice.hpp"
 
 struct Aluno
@@ -64,6 +65,13 @@ struct DadosCampus
   std::vector<PreRequisito> preRequisitos;
   std::vector<Evento> eventos;
   std::vector<Ranking> rankings;
+
+  // Os vértices usam os índices dos vetores de alunos e disciplinas.
+  Indice<int> indicesAlunos;
+  Indice<std::string> indicesDisciplinas;
+  Grafo grafoAmizades;
+  Grafo grafoSeguidores;
+  Grafo grafoGrade;
 };
 
 void lerAlunos(Arquivo arquivo, DadosCampus &dados, Indice<int> &indices);
