@@ -95,3 +95,9 @@ add_executable(teste_benchmark tests/teste_benchmark.cpp)
 target_link_libraries(teste_benchmark PRIVATE campusnet_core)
 target_compile_options(teste_benchmark PRIVATE -UNDEBUG)
 add_test(NAME teste_benchmark COMMAND teste_benchmark)
+
+add_executable(teste_grafos_campus tests/teste_grafos_campus.cpp)
+target_link_libraries(teste_grafos_campus PRIVATE campusnet_core)
+target_compile_options(teste_grafos_campus PRIVATE -UNDEBUG)
+add_test(NAME teste_grafos_campus COMMAND teste_grafos_campus
+  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
