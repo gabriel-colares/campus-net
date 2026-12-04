@@ -12,7 +12,6 @@ add_library(campusnet_core STATIC
   src/schedule.cpp
   src/influence.cpp
   src/communities.cpp
-  src/loaders.cpp
   src/actions.cpp
   src/benchmark.cpp
   src/arquivo.cpp
@@ -80,12 +79,6 @@ add_executable(teste_communities tests/teste_communities.cpp)
 target_link_libraries(teste_communities PRIVATE campusnet_core)
 target_compile_options(teste_communities PRIVATE -UNDEBUG)
 add_test(NAME teste_communities COMMAND teste_communities)
-
-add_executable(teste_loaders tests/teste_loaders.cpp)
-target_link_libraries(teste_loaders PRIVATE campusnet_core)
-target_compile_options(teste_loaders PRIVATE -UNDEBUG)
-target_compile_definitions(teste_loaders PRIVATE CAMPUSNET_DATA_DIR="${CMAKE_SOURCE_DIR}/data")
-add_test(NAME teste_loaders COMMAND teste_loaders)
 
 add_executable(teste_actions tests/teste_actions.cpp)
 target_link_libraries(teste_actions PRIVATE campusnet_core)
