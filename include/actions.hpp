@@ -1,5 +1,5 @@
 // actions.hpp
-// Opções 4, 5, 7 e 8 do menu: carregam os arquivos de dataDir, executam o RF e
+// Ações do menu: carregam os arquivos de dataDir, executam o RF e
 // conversam com o usuário pelos fluxos in/out (assim também podem ser testadas).
 // Autor: Eduardo Bandeira
 
@@ -9,6 +9,9 @@
 #include <istream>
 #include <ostream>
 #include <string>
+
+// RF2: caminho mínimo e camada a uma distância exata na rede de amizades.
+void RunSeparation(std::istream& in, std::ostream& out, const std::string& dataDir);
 
 // RF4: evolução mensal das comunidades e consultas "x e y estão juntos?".
 void RunCommunities(std::istream& in, std::ostream& out, const std::string& dataDir);

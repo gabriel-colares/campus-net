@@ -5,11 +5,14 @@
 #include "actions.hpp"
 
 #include <sstream>
+#include <stdexcept>
 #include <vector>
 
+#include "bfs.hpp"
 #include "communities.hpp"
 #include "influence.hpp"
 #include "inversions.hpp"
+#include "leitores.hpp"
 #include "loaders.hpp"
 #include "schedule.hpp"
 
@@ -83,6 +86,77 @@ void PrintTopK(std::ostream& out, const std::vector<int>& ids, const InfluenceRa
 }
 
 }  // namespace
+
+void RunSeparation(std::istream& in, std::ostream& out, const std::string& dataDir) {
+    try {
+        const DadosCampus dados = carregarDados(dataDir);
+        if (dados.alunos.empty()) {
+            out << "Não há alunos cadastrados para consultar.\n";
+            return;
+        }
+
+        std::string line;
+        while (AskLine(in, out, "\n[c origem destino] Caminho; [d origem distância] Camada; "
+                                "Enter para voltar: ", line) &&
+               line.find_first_not_of(" \t") != std::string::npos) {
+            std::istringstream input(line);
+            std::string command, extra;
+            int sourceId, argument;
+            if (!(input >> command >> sourceId >> argument) || input >> extra ||
+                (command != "c" && command != "d")) {
+                out << "Entrada inválida. Use: c origem destino ou d origem distância.\n";
+                continue;
+            }
+
+            const int source = dados.indicesAlunos.buscar(sourceId);
+            if (source == -1) {
+                out << "Aluno com ID " << sourceId << " não encontrado.\n";
+                continue;
+            }
+
+            if (command == "c") {
+                const int target = dados.indicesAlunos.buscar(argument);
+                if (target == -1) {
+                    out << "Aluno com ID " << argument << " não encontrado.\n";
+                    continue;
+                }
+
+                const auto result = buscaEmLargura(dados.grafoAmizades, source);
+                const auto path = result.caminhoAte(target);
+                if (path.empty()) {
+                    out << "Não há cadeia de amigos entre " << sourceId << " e " << argument << ".\n";
+                    continue;
+                }
+
+                out << "Graus: " << result.distancias[target] << "\nCadeia: " << sourceId;
+                for (std::size_t i = 1; i < path.size(); ++i) {
+                    out << " -> " << dados.alunos[path[i]].id;
+                }
+                out << '\n';
+            } else {
+                if (argument < 0) {
+                    out << "A distância deve ser maior ou igual a zero.\n";
+                    continue;
+                }
+
+                const auto result = buscaEmLargura(dados.grafoAmizades, source);
+                const auto layer = result.alunosADistancia(argument);
+                if (layer.empty()) {
+                    out << "Nenhum aluno a " << argument << " grau(s) de " << sourceId << ".\n";
+                    continue;
+                }
+
+                out << "Alunos a " << argument << " grau(s) de " << sourceId << ':';
+                for (const int student : layer) {
+                    out << ' ' << dados.alunos[student].id;
+                }
+                out << '\n';
+            }
+        }
+    } catch (const std::runtime_error& error) {
+        out << "Erro ao carregar dados: " << error.what() << '\n';
+    }
+}
 
 void RunCommunities(std::istream& in, std::ostream& out, const std::string& dataDir) {
     std::vector<std::string> names;
