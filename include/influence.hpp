@@ -15,6 +15,16 @@
 
 #include "heap.hpp"
 
+// Linha "S seguidor seguido" de relacoes.txt, com os alunos já como índices 0..n-1.
+struct Follow {
+    int follower;
+    int followed;
+};
+
+// Número de seguidores distintos de cada aluno (ignora "S x x" e linhas repetidas).
+// Complexidade: O(m lg m) pela ordenação com o mergesort, m = follows.size().
+std::vector<int> CountFollowers(int n, const std::vector<Follow>& follows);
+
 // Comparador do heap mínimo do Top-K: a é "pior" que b se tem menos seguidores
 // ou, no empate, tem id maior (o desempate do enunciado favorece o menor id).
 class WorseInfluence {
