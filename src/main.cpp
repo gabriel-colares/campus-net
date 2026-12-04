@@ -97,6 +97,9 @@ int main(int argc, char* argv[])
           std::cout << "Erro ao carregar dados: " << erro.what() << '\n';
         }
         break;
+      case 2:
+        consultarSeparacao(std::cin, std::cout, dataDir);
+        break;
       case 4:
         RunCommunities(std::cin, std::cout, dataDir);
         break;
