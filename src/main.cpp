@@ -100,6 +100,9 @@ int main(int argc, char* argv[])
       case 2:
         consultarSeparacao(std::cin, std::cout, dataDir);
         break;
+      case 3:
+        consultarGrade(std::cin, std::cout, dataDir);
+        break;
       case 4:
         RunCommunities(std::cin, std::cout, dataDir);
         break;

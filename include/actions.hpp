@@ -13,6 +13,9 @@
 // RF2: caminho mínimo e camada a uma distância exata na rede de amizades.
 void consultarSeparacao(std::istream &entrada, std::ostream &saida, const std::string &pasta);
 
+// RF3: ordem topológica ou ciclo e consulta de pré-requisitos por código.
+void consultarGrade(std::istream &entrada, std::ostream &saida, const std::string &pasta);
+
 // RF4: evolução mensal das comunidades e consultas "x e y estão juntos?".
 void RunCommunities(std::istream& in, std::ostream& out, const std::string& dataDir);
 

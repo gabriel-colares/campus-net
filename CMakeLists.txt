@@ -18,6 +18,7 @@ add_library(campusnet_core STATIC
   src/arquivo.cpp
   src/grafo.cpp
   src/bfs.cpp
+  src/dfs.cpp
   src/componentes.cpp
   src/leitores.cpp
   src/leitores/alunos.cpp
@@ -113,3 +114,8 @@ add_executable(teste_bfs tests/teste_bfs.cpp)
 target_link_libraries(teste_bfs PRIVATE campusnet_core)
 target_compile_options(teste_bfs PRIVATE -UNDEBUG)
 add_test(NAME teste_bfs COMMAND teste_bfs WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+
+add_executable(teste_dfs tests/teste_dfs.cpp)
+target_link_libraries(teste_dfs PRIVATE campusnet_core)
+target_compile_options(teste_dfs PRIVATE -UNDEBUG)
+add_test(NAME teste_dfs COMMAND teste_dfs WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
