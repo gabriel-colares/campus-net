@@ -10,3 +10,9 @@ Nós, Gabriel Soares Colares e Eduardo Bandeira Oliveira, reunimos neste diário
 | Eduardo | Implementei e testei union-find para o RF4 após a reunião de 21/11. Preparei mergesort, agenda (RF7), inversões (RF8) e o heap do Top-K (RF5). | Na agenda, um teste aleatório mostrou que selecionar primeiro um evento de duração zero podia eliminar outro evento que terminava no mesmo horário, embora os dois coubessem. | Passei a ordenar pelo menor início quando os horários de término empataram. Conferi o resultado comparando a agenda com força bruta. |
 
 **Eduardo:** Parti de um [vídeo da Tamarutaca Unifei](https://www.youtube.com/watch?v=cuezLZvnoms) para implementar union-find. Adaptei os métodos e acrescentei os contadores do RF4. Também movi os testes para a estrutura do projeto e os registrei no CMake. No Windows, corrigi o PATH e usei o gerador MinGW Makefiles depois de uma falha com o NMake. Usei o Claude para tirar dúvidas, revisar o código e montar testes.
+
+## 2ª semana: 29 de novembro a 5 de dezembro de 2026
+
+| Membro | O que fiz | Erro ou dificuldade | Como resolvi |
+| --- | --- | --- | --- |
+| Gabriel | Liguei o carregamento dos arquivos à opção 1, montei os grafos e implementei a DFS de amizades, a BFS para graus de separação e a DFS para pré-requisitos. | Na consulta de caminhos, precisei separar o ID público do índice interno do vértice. Se eu usasse o ID diretamente como índice, o erro poderia passar despercebido enquanto os IDs fossem consecutivos e apareceria quando houvesse lacunas ou os alunos viessem em outra ordem. | Converti os IDs da origem e do destino para índices antes de chamar a BFS. Mantive os predecessores em índices internos e converti de volta para os IDs dos alunos ao exibir a cadeia. |
