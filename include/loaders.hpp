@@ -12,13 +12,8 @@
 #include <vector>
 
 #include "communities.hpp"
+#include "influence.hpp"
 #include "schedule.hpp"
-
-// Linha "S seguidor seguido" de relacoes.txt.
-struct Follow {
-    int follower;
-    int followed;
-};
 
 struct RelationsData {
     std::vector<Friendship> friendships;  // linhas "A"
@@ -47,9 +42,5 @@ bool LoadEvents(const std::string& path, std::vector<Event>& events, std::string
 // quem não tem linha. Aluno repetido ou fora de 0..n-1 é erro.
 bool LoadRankings(const std::string& path, int n, std::vector<std::vector<std::string>>& rankings,
                   std::string& error);
-
-// Número de seguidores distintos de cada aluno (ignora "S x x" e linhas repetidas).
-// Complexidade: O(m lg m) pela ordenação com o mergesort.
-std::vector<int> CountFollowers(int n, const std::vector<Follow>& follows);
 
 #endif

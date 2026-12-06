@@ -273,21 +273,3 @@ bool LoadRankings(const std::string& path, int n, std::vector<std::vector<std::s
     rankings = result;
     return true;
 }
-
-std::vector<int> CountFollowers(int n, const std::vector<Follow>& follows) {
-    std::vector<long long> keys;
-    keys.reserve(follows.size());
-    for (const Follow& f : follows) {
-        if (f.follower != f.followed) {
-            keys.push_back(1LL * f.followed * n + f.follower);
-        }
-    }
-    MergeSort(keys);
-    std::vector<int> count(n, 0);
-    for (std::size_t i = 0; i < keys.size(); ++i) {
-        if (i == 0 || keys[i] != keys[i - 1]) {
-            ++count[static_cast<int>(keys[i] / n)];
-        }
-    }
-    return count;
-}
