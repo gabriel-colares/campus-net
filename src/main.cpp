@@ -109,6 +109,9 @@ int main(int argc, char* argv[])
       case 5:
         RunInfluence(std::cin, std::cout, dataDir);
         break;
+      case 6:
+        consultarSimilaridade(std::cin, std::cout, dataDir);
+        break;
       case 7:
         RunSchedule(std::cout, dataDir);
         break;
