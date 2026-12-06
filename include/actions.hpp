@@ -22,6 +22,9 @@ void RunCommunities(std::istream& in, std::ostream& out, const std::string& data
 // RF5: Top-K mais influentes, novo seguidor e ranking completo.
 void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDir);
 
+// RF6: compara dois perfis e lista os cinco alunos mais parecidos.
+void consultarSimilaridade(std::istream &entrada, std::ostream &saida, const std::string &pasta);
+
 // RF7: agenda máxima de eventos sem sobreposição.
 void RunSchedule(std::ostream& out, const std::string& dataDir);
 
