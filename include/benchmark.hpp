@@ -51,13 +51,14 @@ Measurement Measure(int repetitions, Prepare prepare, Work work) {
     return Summarize(samples);
 }
 
-// Cabeçalho do CSV: experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns
+// Cabeçalho do CSV: experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns,semente
 void WriteCsvHeader(std::ostream& csv);
 
-// Uma linha do CSV. razao_ns = média em nanossegundos / fn.
+// Uma linha do CSV. razao_ns = média em nanossegundos / fn; seed = semente do gerador
+// aleatório (std::mt19937) que montou as entradas, para repetir a medição.
 void WriteCsvRow(std::ostream& csv, const std::string& experiment,
                  const std::string& algorithm, long long n, long long k,
-                 int repetitions, const Measurement& m, double fn);
+                 int repetitions, const Measurement& m, double fn, unsigned seed);
 
 // E1: Top-K com min-heap de tamanho K × heapsort completo, com n fixo e K variando.
 // Mede o Top-K com seguidores aleatórios e no pior caso (seguidores crescentes:

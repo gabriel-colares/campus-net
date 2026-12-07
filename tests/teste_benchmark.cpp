@@ -35,8 +35,8 @@ int main() {
 
     // 3. Linha do CSV: razão = média em ns / f(n). 2 ms = 2·10^6 ns; f(n) = 1000.
     std::ostringstream row;
-    WriteCsvRow(row, "E4", "mergesort", 100, 0, 5, Measurement{2.0, 0.5}, 1000.0);
-    assert(row.str() == "E4,mergesort,100,0,5,2,0.5,1000,2000\n");
+    WriteCsvRow(row, "E4", "mergesort", 100, 0, 5, Measurement{2.0, 0.5}, 1000.0, 2126);
+    assert(row.str() == "E4,mergesort,100,0,5,2,0.5,1000,2000,2126\n");
 
     // 4. Cada experimento grava uma linha por algoritmo e por tamanho.
     std::ostringstream csv, log;
@@ -45,11 +45,13 @@ int main() {
     RunE2(csv, log, {50, 100}, 2);          // 2 tamanhos × 3 modos × 2 cargas
     RunE4(csv, log, {50, 100}, 2);          // 2 tamanhos × 2 algoritmos
     std::string s = csv.str();
-    assert(Has(s, "experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns\n"));
+    assert(Has(s, "experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns,semente\n"));
     assert(Lines(s) == 1 + 9 + 12 + 4);
     assert(Has(s, "E1,topk_heap_pior_caso,200,16,2,") && Has(s, "E1,heapsort_completo,200,64,2,"));
     assert(Has(s, "E2,ingenuo_corrente,100,0,2,") && Has(s, "E2,rank_compressao_aleatoria,50,0,2,"));
     assert(Has(s, "E4,forca_bruta,100,0,2,"));
+    // A semente de cada linha: 2026 no E1; 2026 + n no E2 e no E4.
+    assert(Has(s, ",2026\n") && Has(s, ",2076\n") && Has(s, ",2126\n"));
 
     std::puts("teste_benchmark: OK");
     return 0;
