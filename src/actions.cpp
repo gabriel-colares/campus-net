@@ -11,12 +11,13 @@
 
 #include "bfs.hpp"
 #include "communities.hpp"
+#include "componentes.hpp"
 #include "dfs.hpp"
 #include "influence.hpp"
 #include "inversions.hpp"
 #include "lcs.hpp"
 #include "leitores.hpp"
-#include "loaders.hpp"
+#include "merge_sort.hpp"
 #include "schedule.hpp"
 
 namespace {
@@ -45,25 +46,51 @@ bool ParseOneInt(const std::string& line, int& a) {
     return static_cast<bool>(s >> a) && !(s >> extra);
 }
 
-// "Gabriel Soares Colares (5)": nome do aluno seguido do id.
-std::string Student(const std::vector<std::string>& names, int id) {
-    return names[id] + " (" + std::to_string(id) + ")";
-}
-
-// Lê os nomes de alunos.txt e as relações; n = names.size().
-bool LoadNetwork(std::ostream& out, const std::string& dataDir, std::vector<std::string>& names,
-                 RelationsData& data) {
-    std::string error;
-    if (!LoadStudentNames(dataDir + "/alunos.txt", names, error) ||
-        !LoadRelations(dataDir + "/relacoes.txt", static_cast<int>(names.size()), data, error)) {
-        out << "Erro: " << error << '\n';
+// Carrega os cinco arquivos com o leitor do projeto (leitores.hpp), o mesmo da
+// opção 1. Os alunos ficam nos índices 0..n-1 de dados.alunos, na ordem do arquivo;
+// o id original de cada um é dados.alunos[i].id. Erro de leitura vira mensagem.
+bool LoadCampus(std::ostream& out, const std::string& dataDir, DadosCampus& dados,
+                bool needStudents = true) {
+    try {
+        dados = carregarDados(dataDir);
+    } catch (const std::runtime_error& error) {
+        out << "Erro ao carregar dados: " << error.what() << '\n';
         return false;
     }
-    if (names.empty()) {
+    if (needStudents && dados.alunos.empty()) {
         out << "Não há alunos cadastrados em alunos.txt.\n";
         return false;
     }
     return true;
+}
+
+// "Gabriel Soares Colares (105)": nome do aluno (com '_' trocado por espaço)
+// seguido do id original.
+std::string Student(const DadosCampus& dados, int index) {
+    std::string name = dados.alunos[index].nome;
+    for (char& c : name) {
+        if (c == '_') c = ' ';
+    }
+    return name + " (" + std::to_string(dados.alunos[index].id) + ")";
+}
+
+// Lê dois ids originais da linha e devolve os índices internos dos dois alunos.
+bool ReadTwoStudents(const DadosCampus& dados, const std::string& line, int& a, int& b) {
+    int idA, idB;
+    if (!ParseTwoInts(line, idA, idB)) return false;
+    a = dados.indicesAlunos.buscar(idA);
+    b = dados.indicesAlunos.buscar(idB);
+    return a != -1 && b != -1;
+}
+
+// Índices dos alunos em ordem crescente de id original (mergesort, O(n lg n)).
+// O RF5 trabalha nessa ordem: assim, desempatar pelo menor índice é o mesmo que
+// desempatar pelo menor id, como pede o enunciado, mesmo que os ids não sejam 0..n-1.
+std::vector<int> IndicesById(const DadosCampus& dados) {
+    std::vector<int> order(dados.alunos.size());
+    for (std::size_t i = 0; i < order.size(); ++i) order[i] = static_cast<int>(i);
+    MergeSort(order, [&dados](int a, int b) { return dados.alunos[a].id < dados.alunos[b].id; });
+    return order;
 }
 
 // "1 comunidade", "2 comunidades".
@@ -80,11 +107,12 @@ std::string Clock(int minutes) {
     return TwoDigits(minutes / 60) + ":" + TwoDigits(minutes % 60);
 }
 
-void PrintTopK(std::ostream& out, const std::vector<int>& ids, const InfluenceRanking& r,
-               const std::vector<std::string>& names) {
-    for (std::size_t i = 0; i < ids.size(); ++i) {
-        out << "  " << i + 1 << ". " << Student(names, ids[i]) << " - "
-            << Count(r.Followers(ids[i]), "seguidor", "seguidores") << '\n';
+// ranks = posições na ordem por id; order[rank] = índice interno do aluno.
+void PrintTopK(std::ostream& out, const std::vector<int>& ranks, const InfluenceRanking& r,
+               const DadosCampus& dados, const std::vector<int>& order) {
+    for (std::size_t i = 0; i < ranks.size(); ++i) {
+        out << "  " << i + 1 << ". " << Student(dados, order[ranks[i]]) << " - "
+            << Count(r.Followers(ranks[i]), "seguidor", "seguidores") << '\n';
     }
 }
 
@@ -307,12 +335,19 @@ void consultarGrade(std::istream &entrada, std::ostream &saida, const std::strin
 }
 
 void RunCommunities(std::istream& in, std::ostream& out, const std::string& dataDir) {
-    std::vector<std::string> names;
-    RelationsData data;
-    if (!LoadNetwork(out, dataDir, names, data)) return;
-    int n = static_cast<int>(names.size());
+    DadosCampus dados;
+    if (!LoadCampus(out, dataDir, dados)) return;
+    int n = static_cast<int>(dados.alunos.size());
 
-    CommunityTracker tracker(n, data.friendships);
+    // As datas já foram validadas pelo leitor (AAAA-MM-DD).
+    std::vector<Friendship> friendships;
+    for (const Amizade& a : dados.amizades) {
+        Friendship f{a.aluno1, a.aluno2, 0, 0, 0};
+        ParseDate(a.data, f.year, f.month, f.day);
+        friendships.push_back(f);
+    }
+
+    CommunityTracker tracker(n, friendships);
     out << "\nEvolução das comunidades (" << n << " alunos):\n";
     if (tracker.Reports().empty()) {
         out << "  Nenhuma amizade registrada.\n";
@@ -325,25 +360,39 @@ void RunCommunities(std::istream& in, std::ostream& out, const std::string& data
     out << "Ao final: " << Count(tracker.NumCommunities(), "comunidade", "comunidades")
         << "; a maior com " << Count(tracker.LargestCommunity(), "aluno", "alunos") << ".\n";
 
+    // Conferência pedida no RF4: a partição do union-find deve ser a mesma dos
+    // componentes encontrados pela DFS no grafo de amizades.
+    bool matches = tracker.MatchesComponents(componentesAmizades(dados.grafoAmizades));
+    out << "Conferência com os componentes da DFS: "
+        << (matches ? "mesmas comunidades (confere)" : "NÃO confere") << ".\n";
+
     std::string line;
-    while (AskLine(in, out, "\nDois alunos para consultar (x y), ou Enter para voltar: ", line) &&
+    while (AskLine(in, out, "\nDois alunos para consultar (ids x y), ou Enter para voltar: ", line) &&
            !line.empty()) {
         int x, y;
-        if (!ParseTwoInts(line, x, y) || x < 0 || x >= n || y < 0 || y >= n) {
-            out << "Entrada inválida: digite dois ids entre 0 e " << n - 1 << ".\n";
+        if (!ReadTwoStudents(dados, line, x, y)) {
+            out << "Entrada inválida: digite os ids de dois alunos cadastrados.\n";
             continue;
         }
         bool same = tracker.SameCommunity(x, y);
-        out << (same ? "Sim" : "Não") << ": " << Student(names, x) << " e " << Student(names, y)
+        out << (same ? "Sim" : "Não") << ": " << Student(dados, x) << " e " << Student(dados, y)
             << (same ? " estão" : " não estão") << " na mesma comunidade.\n";
     }
 }
 
 void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDir) {
-    std::vector<std::string> names;
-    RelationsData data;
-    if (!LoadNetwork(out, dataDir, names, data)) return;
-    int n = static_cast<int>(names.size());
+    DadosCampus dados;
+    if (!LoadCampus(out, dataDir, dados)) return;
+    int n = static_cast<int>(dados.alunos.size());
+
+    // O RF5 trabalha com a posição de cada aluno na ordem por id (ver IndicesById).
+    std::vector<int> order = IndicesById(dados);
+    std::vector<int> rankOf(n);
+    for (int r = 0; r < n; ++r) rankOf[order[r]] = r;
+    std::vector<Follow> follows;
+    for (const Seguimento& s : dados.seguidores) {
+        follows.push_back({rankOf[s.seguidor], rankOf[s.seguido]});
+    }
 
     std::string line;
     int k = 0;
@@ -357,12 +406,13 @@ void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDi
         k = n;
     }
 
-    InfluenceRanking ranking(CountFollowers(n, data.follows), k);
+    InfluenceRanking ranking(CountFollowers(n, follows), k);
     out << "Top-" << k << " alunos mais influentes:\n";
-    PrintTopK(out, ranking.CurrentTopK(), ranking, names);
+    PrintTopK(out, ranking.CurrentTopK(), ranking, dados, order);
 
     while (AskLine(in, out,
-                   "\n[s x y] x passa a seguir y, [r] ranking completo, Enter para voltar: ", line) &&
+                   "\n[s x y] aluno x passa a seguir y (ids), [r] ranking completo, "
+                   "Enter para voltar: ", line) &&
            !line.empty()) {
         std::istringstream s(line);
         std::string command;
@@ -371,32 +421,33 @@ void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDi
             std::vector<int> followers(n);
             for (int i = 0; i < n; ++i) followers[i] = ranking.Followers(i);
             out << "Ranking completo (heapsort):\n";
-            std::vector<int> all = FullRanking(followers);
-            PrintTopK(out, all, ranking, names);
+            PrintTopK(out, FullRanking(followers), ranking, dados, order);
         } else if (command == "s") {
-            int x, y;
-            std::string extra;
-            if (!(s >> x >> y) || (s >> extra) || x < 0 || x >= n || y < 0 || y >= n) {
-                out << "Use: s x y, com ids entre 0 e " << n - 1 << ".\n";
+            std::string rest;
+            std::getline(s, rest);
+            int a, b;
+            if (!ReadTwoStudents(dados, rest, a, b)) {
+                out << "Use: s x y, com os ids de dois alunos cadastrados.\n";
                 continue;
             }
-            if (x == y) {
+            if (a == b) {
                 out << "Um aluno não pode seguir a si mesmo.\n";
                 continue;
             }
+            int x = rankOf[a], y = rankOf[b];
             bool already = false;
-            for (const Follow& f : data.follows) {
+            for (const Follow& f : follows) {
                 if (f.follower == x && f.followed == y) already = true;
             }
             if (already) {
-                out << Student(names, x) << " já segue " << Student(names, y) << ".\n";
+                out << Student(dados, a) << " já segue " << Student(dados, b) << ".\n";
                 continue;
             }
-            data.follows.push_back({x, y});
+            follows.push_back({x, y});
             ranking.AddFollower(y);
-            out << Student(names, x) << " agora segue " << Student(names, y) << ".\n";
+            out << Student(dados, a) << " agora segue " << Student(dados, b) << ".\n";
             out << "Novo Top-" << k << ":\n";
-            PrintTopK(out, ranking.CurrentTopK(), ranking, names);
+            PrintTopK(out, ranking.CurrentTopK(), ranking, dados, order);
         } else {
             out << "Opção inválida.\n";
         }
@@ -471,11 +522,11 @@ void consultarSimilaridade(std::istream &entrada, std::ostream &saida, const std
 }
 
 void RunSchedule(std::ostream& out, const std::string& dataDir) {
+    DadosCampus dados;
+    if (!LoadCampus(out, dataDir, dados, false)) return;
     std::vector<Event> events;
-    std::string error;
-    if (!LoadEvents(dataDir + "/eventos.txt", events, error)) {
-        out << "Erro: " << error << '\n';
-        return;
+    for (const Evento& e : dados.eventos) {
+        events.push_back({e.inicio, e.fim, e.nome});
     }
     std::vector<Event> chosen = SelectMaxEvents(events);
     out << "\nAgenda máxima: " << chosen.size() << " de " << events.size() << " eventos\n";
@@ -485,41 +536,35 @@ void RunSchedule(std::ostream& out, const std::string& dataDir) {
 }
 
 void RunRankings(std::istream& in, std::ostream& out, const std::string& dataDir) {
-    std::vector<std::string> names;
-    std::string error;
-    std::vector<std::vector<std::string>> rankings;
-    if (!LoadStudentNames(dataDir + "/alunos.txt", names, error) ||
-        !LoadRankings(dataDir + "/rankings.txt", static_cast<int>(names.size()), rankings, error)) {
-        out << "Erro: " << error << '\n';
-        return;
+    DadosCampus dados;
+    if (!LoadCampus(out, dataDir, dados)) return;
+    // rankings[i] = ranking do aluno de índice interno i (vazio se não tiver).
+    std::vector<std::vector<std::string>> rankings(dados.alunos.size());
+    for (const Ranking& r : dados.rankings) {
+        rankings[r.aluno] = r.itens;
     }
-    int n = static_cast<int>(names.size());
-    if (n == 0) {
-        out << "Não há alunos cadastrados em alunos.txt.\n";
-        return;
-    }
+
     std::string line;
-    while (AskLine(in, out, "\nDois alunos para comparar (x y), ou Enter para voltar: ", line) &&
+    while (AskLine(in, out, "\nDois alunos para comparar (ids x y), ou Enter para voltar: ", line) &&
            !line.empty()) {
         int x, y;
-        if (!ParseTwoInts(line, x, y) || x < 0 || x >= n || y < 0 || y >= n) {
-            out << "Entrada inválida: digite dois ids entre 0 e " << n - 1 << ".\n";
+        if (!ReadTwoStudents(dados, line, x, y)) {
+            out << "Entrada inválida: digite os ids de dois alunos cadastrados.\n";
             continue;
         }
         if (rankings[x].empty() || rankings[y].empty()) {
-            out << Student(names, rankings[x].empty() ? x : y) << " não tem ranking.\n";
+            out << Student(dados, rankings[x].empty() ? x : y) << " não tem ranking.\n";
             continue;
         }
         long long inversions = 0;
         if (!RankingInversions(rankings[x], rankings[y], inversions)) {
-            out << "Os rankings de " << Student(names, x) << " e " << Student(names, y)
+            out << "Os rankings de " << Student(dados, x) << " e " << Student(dados, y)
                 << " não têm os mesmos itens.\n";
             continue;
         }
         long long size = static_cast<long long>(rankings[x].size());
-        out << "Inversões entre " << Student(names, x) << " e " << Student(names, y) << ": "
-            << inversions
-            << " (de no máximo " << size * (size - 1) / 2 << " pares)\n";
+        out << "Inversões entre " << Student(dados, x) << " e " << Student(dados, y) << ": "
+            << inversions << " (de no máximo " << size * (size - 1) / 2 << " pares)\n";
         long long brute = RankingInversionsBruteForce(rankings[x], rankings[y]);
         out << "Conferência por força bruta: " << brute
             << (brute == inversions ? " (confere)" : " (NÃO confere)") << '\n';
