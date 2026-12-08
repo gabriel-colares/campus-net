@@ -79,15 +79,15 @@ Measurement Summarize(const std::vector<double>& samples) {
 }
 
 void WriteCsvHeader(std::ostream& csv) {
-    csv << "experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns\n";
+    csv << "experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns,semente\n";
 }
 
 void WriteCsvRow(std::ostream& csv, const std::string& experiment,
                  const std::string& algorithm, long long n, long long k,
-                 int repetitions, const Measurement& m, double fn) {
+                 int repetitions, const Measurement& m, double fn, unsigned seed) {
     double ratio = fn > 0 ? (m.meanMs * 1e6) / fn : 0.0;  // ms -> ns
     csv << experiment << ',' << algorithm << ',' << n << ',' << k << ',' << repetitions
-        << ',' << m.meanMs << ',' << m.stdDevMs << ',' << fn << ',' << ratio << '\n';
+        << ',' << m.meanMs << ',' << m.stdDevMs << ',' << fn << ',' << ratio << ',' << seed << '\n';
 }
 
 void RunE1(std::ostream& csv, std::ostream& log, int n,
@@ -104,16 +104,16 @@ void RunE1(std::ostream& csv, std::ostream& log, int n,
 
         Measurement m = Measure(repetitions, nothing,
                                 [&] { sink = sink + TopK(randomFollowers, k).size(); });
-        WriteCsvRow(csv, "E1", "topk_heap_aleatorio", n, k, repetitions, m, n * lgK);
+        WriteCsvRow(csv, "E1", "topk_heap_aleatorio", n, k, repetitions, m, n * lgK, kSeed);
         Report(log, "E1", "topk_heap_aleatorio", n, k, m);
 
         m = Measure(repetitions, nothing, [&] { sink = sink + TopK(increasing, k).size(); });
-        WriteCsvRow(csv, "E1", "topk_heap_pior_caso", n, k, repetitions, m, n * lgK);
+        WriteCsvRow(csv, "E1", "topk_heap_pior_caso", n, k, repetitions, m, n * lgK, kSeed);
         Report(log, "E1", "topk_heap_pior_caso", n, k, m);
 
         m = Measure(repetitions, nothing,
                     [&] { sink = sink + FullRanking(randomFollowers)[0]; });
-        WriteCsvRow(csv, "E1", "heapsort_completo", n, k, repetitions, m, n * lgN);
+        WriteCsvRow(csv, "E1", "heapsort_completo", n, k, repetitions, m, n * lgN, kSeed);
         Report(log, "E1", "heapsort_completo", n, k, m);
     }
 }
@@ -124,7 +124,8 @@ void RunE2(std::ostream& csv, std::ostream& log,
                                    UnionFindMode::ByRankWithCompression};
     auto nothing = [] {};
     for (int n : sizes) {
-        std::mt19937 rng(kSeed + n);
+        const unsigned seed = kSeed + n;
+        std::mt19937 rng(seed);
         std::vector<int> targets = RandomValues(n, n - 1, rng);      // buscas da corrente
         std::vector<int> pairs = RandomValues(4 * n, n - 1, rng);    // carga aleatória
 
@@ -140,7 +141,7 @@ void RunE2(std::ostream& csv, std::ostream& log,
                 sink = sink + total;
             });
             WriteCsvRow(csv, "E2", name + "_corrente", n, 0, repetitions, m,
-                        UnionFindCost(mode, n));
+                        UnionFindCost(mode, n), seed);
             Report(log, "E2", name + "_corrente", n, 0, m);
 
             // Aleatória: n uniões e n consultas intercaladas, entre pares aleatórios.
@@ -154,7 +155,7 @@ void RunE2(std::ostream& csv, std::ostream& log,
                 sink = sink + total;
             });
             WriteCsvRow(csv, "E2", name + "_aleatoria", n, 0, repetitions, m,
-                        UnionFindCost(mode, n));
+                        UnionFindCost(mode, n), seed);
             Report(log, "E2", name + "_aleatoria", n, 0, m);
         }
     }
@@ -164,19 +165,20 @@ void RunE4(std::ostream& csv, std::ostream& log,
            const std::vector<int>& sizes, int repetitions) {
     auto nothing = [] {};
     for (int n : sizes) {
-        std::mt19937 rng(kSeed + n);
+        const unsigned seed = kSeed + n;
+        std::mt19937 rng(seed);
         std::vector<int> seq = RandomPermutation(n, rng);
         double lgN = std::log2(n > 1 ? n : 2);
 
         Measurement m = Measure(repetitions, nothing,
                                 [&] { sink = sink + CountInversions(seq); });
-        WriteCsvRow(csv, "E4", "mergesort", n, 0, repetitions, m, n * lgN);
+        WriteCsvRow(csv, "E4", "mergesort", n, 0, repetitions, m, n * lgN, seed);
         Report(log, "E4", "mergesort", n, 0, m);
 
         m = Measure(repetitions, nothing,
                     [&] { sink = sink + CountInversionsBruteForce(seq); });
         WriteCsvRow(csv, "E4", "forca_bruta", n, 0, repetitions, m,
-                    static_cast<double>(n) * n);
+                    static_cast<double>(n) * n, seed);
         Report(log, "E4", "forca_bruta", n, 0, m);
     }
 }
@@ -193,12 +195,16 @@ bool RunBenchmark(const std::string& csvPath, std::ostream& log) {
     const int repetitions = 5;
     const std::vector<int> sizes = {1000, 2000, 4000, 8000, 16000, 32000};  // dobram
     const std::vector<int> kValues = {16, 128, 1024, 8192, 65536, 524288};  // x8
+    // Progressão 2 * 1,45^i arredondada; o piloto limitou a recursão a 13 palavras.
+    const std::vector<int> tamanhosLcs = {2, 3, 4, 6, 9, 13};
 
     WriteCsvHeader(csv);
     log << "E1: Top-K × heapsort (n = 1000000)...\n";
     RunE1(csv, log, 1000000, kValues, repetitions);
     log << "E2: union-find (m = 2n operações)...\n";
     RunE2(csv, log, sizes, repetitions);
+    log << "E3: LCS recursiva e com tabela...\n";
+    executarE3(csv, log, tamanhosLcs, repetitions, kSeed);
     log << "E4: inversões...\n";
     RunE4(csv, log, sizes, repetitions);
     log << "Resultados gravados em " << csvPath << '\n';

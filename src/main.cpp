@@ -119,7 +119,6 @@ int main(int argc, char* argv[])
         RunRankings(std::cin, std::cout, dataDir);
         break;
       case 9:
-        // RF9: E1, E2 e E4 (Eduardo); o E3 (LCS) entra depois em RunBenchmark
         RunBenchmark("benchmark.csv", std::cout);
         break;
       default:

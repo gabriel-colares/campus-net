@@ -1,6 +1,6 @@
 // benchmark.hpp
 // RF9 (parte do Eduardo): experimentos E1, E2 e E4 da seção 5 do enunciado.
-// O E3 (LCS) fica com o Gabriel e entra no mesmo CSV com WriteCsvRow.
+// O E3 (LCS) usa o mesmo protocolo e grava no mesmo CSV.
 //
 // Regras de medição do enunciado (seção 5):
 //  - std::chrono::steady_clock, compilando com -O2;
@@ -51,13 +51,13 @@ Measurement Measure(int repetitions, Prepare prepare, Work work) {
     return Summarize(samples);
 }
 
-// Cabeçalho do CSV: experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns
+// Cabeçalho do CSV: experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns,semente
 void WriteCsvHeader(std::ostream& csv);
 
 // Uma linha do CSV. razao_ns = média em nanossegundos / fn.
 void WriteCsvRow(std::ostream& csv, const std::string& experiment,
                  const std::string& algorithm, long long n, long long k,
-                 int repetitions, const Measurement& m, double fn);
+                 int repetitions, const Measurement& m, double fn, unsigned seed);
 
 // E1: Top-K com min-heap de tamanho K × heapsort completo, com n fixo e K variando.
 // Mede o Top-K com seguidores aleatórios e no pior caso (seguidores crescentes:
@@ -72,12 +72,16 @@ void RunE1(std::ostream& csv, std::ostream& log, int n,
 void RunE2(std::ostream& csv, std::ostream& log,
            const std::vector<int>& sizes, int repetitions);
 
+// E3: LCS recursiva e com tabela para perfis disjuntos de n palavras cada.
+// Normaliza pelo número de chamadas recursivas e por n², respectivamente.
+void executarE3(std::ostream &csv, std::ostream &saida, const std::vector<int> &tamanhos, int repeticoes, unsigned sementeBase);
+
 // E4: inversões por mergesort × força bruta, em permutações aleatórias.
 // f(n) = n lg n (mergesort) e n² (força bruta).
 void RunE4(std::ostream& csv, std::ostream& log,
            const std::vector<int>& sizes, int repetitions);
 
-// Roda E1, E2 e E4 com os tamanhos do relatório e grava em csvPath.
+// Roda E1 a E4 com os tamanhos do relatório e grava em csvPath.
 // Devolve false (com mensagem em log) se não conseguir criar o arquivo.
 bool RunBenchmark(const std::string& csvPath, std::ostream& log);
 

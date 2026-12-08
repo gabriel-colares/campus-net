@@ -1,4 +1,4 @@
-// Testes do benchmark (RF9, experimentos E1, E2 e E4).
+// Testes do benchmark (RF9, experimentos E1 a E4).
 // Usa tamanhos pequenos: aqui só se confere o formato do CSV e as contas,
 // não os tempos.
 #include "benchmark.hpp"
@@ -35,20 +35,22 @@ int main() {
 
     // 3. Linha do CSV: razão = média em ns / f(n). 2 ms = 2·10^6 ns; f(n) = 1000.
     std::ostringstream row;
-    WriteCsvRow(row, "E4", "mergesort", 100, 0, 5, Measurement{2.0, 0.5}, 1000.0);
-    assert(row.str() == "E4,mergesort,100,0,5,2,0.5,1000,2000\n");
+    WriteCsvRow(row, "E4", "mergesort", 100, 0, 5, Measurement{2.0, 0.5}, 1000.0, 2126);
+    assert(row.str() == "E4,mergesort,100,0,5,2,0.5,1000,2000,2126\n");
 
     // 4. Cada experimento grava uma linha por algoritmo e por tamanho.
     std::ostringstream csv, log;
     WriteCsvHeader(csv);
     RunE1(csv, log, 200, {4, 16, 64}, 2);   // 3 valores de K × 3 algoritmos
     RunE2(csv, log, {50, 100}, 2);          // 2 tamanhos × 3 modos × 2 cargas
+    executarE3(csv, log, {2, 3}, 2, 2026);  // 2 tamanhos × 2 algoritmos
     RunE4(csv, log, {50, 100}, 2);          // 2 tamanhos × 2 algoritmos
     std::string s = csv.str();
-    assert(Has(s, "experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns\n"));
-    assert(Lines(s) == 1 + 9 + 12 + 4);
+    assert(Has(s, "experimento,algoritmo,n,k,repeticoes,media_ms,desvio_ms,f_n,razao_ns,semente\n"));
+    assert(Lines(s) == 1 + 9 + 12 + 4 + 4);
     assert(Has(s, "E1,topk_heap_pior_caso,200,16,2,") && Has(s, "E1,heapsort_completo,200,64,2,"));
     assert(Has(s, "E2,ingenuo_corrente,100,0,2,") && Has(s, "E2,rank_compressao_aleatoria,50,0,2,"));
+    assert(Has(s, "E3,lcs_recursiva,2,0,2,") && Has(s, "E3,lcs_pd,3,0,2,"));
     assert(Has(s, "E4,forca_bruta,100,0,2,"));
 
     std::puts("teste_benchmark: OK");

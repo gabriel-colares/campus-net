@@ -15,6 +15,7 @@ add_library(campusnet_core STATIC
   src/loaders.cpp
   src/actions.cpp
   src/benchmark.cpp
+  src/benchmark_lcs.cpp
   src/arquivo.cpp
   src/grafo.cpp
   src/bfs.cpp
