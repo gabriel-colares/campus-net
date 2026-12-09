@@ -2,6 +2,7 @@
 
 #include <random>
 
+#include "geracao.hpp"
 #include "lcs.hpp"
 
 // Com vocabulários disjuntos, cada caso não vazio abre dois ramos.
@@ -23,15 +24,10 @@ void executarE3(std::ostream &csv, std::ostream &saida, const std::vector<int> &
   {
     const unsigned semente = sementeBase + tamanho;
     std::mt19937 gerador(semente);
-    std::uniform_int_distribution<int> palavra(10, 99);
-    std::vector<std::string> a(tamanho), b(tamanho);
     // Os prefixos distintos garantem o pior caso da recursão. A geração
     // fica fora do cronômetro e as duas versões recebem os mesmos perfis.
-    for (int i = 0; i < tamanho; ++i)
-    {
-      a[i] = "a" + std::to_string(palavra(gerador));
-      b[i] = "b" + std::to_string(palavra(gerador));
-    }
+    const auto a = gerarPerfil(tamanho, 'a', gerador);
+    const auto b = gerarPerfil(tamanho, 'b', gerador);
 
     const auto recursiva = Measure(repeticoes, [] {},
       [&]

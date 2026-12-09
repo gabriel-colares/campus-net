@@ -16,6 +16,7 @@ add_library(campusnet_core STATIC
   src/benchmark.cpp
   src/benchmark_lcs.cpp
   src/generator.cpp
+  src/geracao.cpp
   src/arquivo.cpp
   src/grafo.cpp
   src/bfs.cpp
@@ -36,6 +37,9 @@ add_executable(CampusNet
   src/menu.cpp
 )
 target_link_libraries(CampusNet PRIVATE campusnet_core)
+
+add_executable(gerador src/gerador.cpp)
+target_link_libraries(gerador PRIVATE campusnet_core)
 
 enable_testing()
 
@@ -124,5 +128,4 @@ add_test(NAME teste_lcs COMMAND teste_lcs WORKING_DIRECTORY "${CMAKE_CURRENT_SOU
 add_executable(teste_generator tests/teste_generator.cpp)
 target_link_libraries(teste_generator PRIVATE campusnet_core)
 target_compile_options(teste_generator PRIVATE -UNDEBUG)
-target_compile_definitions(teste_generator PRIVATE CAMPUSNET_DATA_DIR="${CMAKE_SOURCE_DIR}/data")
 add_test(NAME teste_generator COMMAND teste_generator)

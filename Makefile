@@ -6,7 +6,7 @@ DIR ?= build/$(PRESET)
 all: build
 
 build: configurar
-	cmake --build $(DIR) --target CampusNet
+	cmake --build $(DIR) --target CampusNet gerador
 
 run:
 	@test -x ./$(DIR)/CampusNet || make build
