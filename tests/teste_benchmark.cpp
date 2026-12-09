@@ -52,6 +52,8 @@ int main() {
     assert(Has(s, "E2,ingenuo_corrente,100,0,2,") && Has(s, "E2,rank_compressao_aleatoria,50,0,2,"));
     assert(Has(s, "E3,lcs_recursiva,2,0,2,") && Has(s, "E3,lcs_pd,3,0,2,"));
     assert(Has(s, "E4,forca_bruta,100,0,2,"));
+    // A semente de cada linha: 2026 no E1; 2026 + n no E2 e no E4.
+    assert(Has(s, ",2026\n") && Has(s, ",2076\n") && Has(s, ",2126\n"));
 
     std::puts("teste_benchmark: OK");
     return 0;

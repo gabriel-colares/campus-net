@@ -12,10 +12,10 @@ add_library(campusnet_core STATIC
   src/schedule.cpp
   src/influence.cpp
   src/communities.cpp
-  src/loaders.cpp
   src/actions.cpp
   src/benchmark.cpp
   src/benchmark_lcs.cpp
+  src/generator.cpp
   src/arquivo.cpp
   src/grafo.cpp
   src/bfs.cpp
@@ -84,12 +84,6 @@ target_link_libraries(teste_communities PRIVATE campusnet_core)
 target_compile_options(teste_communities PRIVATE -UNDEBUG)
 add_test(NAME teste_communities COMMAND teste_communities)
 
-add_executable(teste_loaders tests/teste_loaders.cpp)
-target_link_libraries(teste_loaders PRIVATE campusnet_core)
-target_compile_options(teste_loaders PRIVATE -UNDEBUG)
-target_compile_definitions(teste_loaders PRIVATE CAMPUSNET_DATA_DIR="${CMAKE_SOURCE_DIR}/data")
-add_test(NAME teste_loaders COMMAND teste_loaders)
-
 add_executable(teste_actions tests/teste_actions.cpp)
 target_link_libraries(teste_actions PRIVATE campusnet_core)
 target_compile_options(teste_actions PRIVATE -UNDEBUG)
@@ -126,3 +120,9 @@ add_executable(teste_lcs tests/teste_lcs.cpp)
 target_link_libraries(teste_lcs PRIVATE campusnet_core)
 target_compile_options(teste_lcs PRIVATE -UNDEBUG)
 add_test(NAME teste_lcs COMMAND teste_lcs WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+
+add_executable(teste_generator tests/teste_generator.cpp)
+target_link_libraries(teste_generator PRIVATE campusnet_core)
+target_compile_options(teste_generator PRIVATE -UNDEBUG)
+target_compile_definitions(teste_generator PRIVATE CAMPUSNET_DATA_DIR="${CMAKE_SOURCE_DIR}/data")
+add_test(NAME teste_generator COMMAND teste_generator)

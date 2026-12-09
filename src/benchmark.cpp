@@ -87,7 +87,8 @@ void WriteCsvRow(std::ostream& csv, const std::string& experiment,
                  int repetitions, const Measurement& m, double fn, unsigned seed) {
     double ratio = fn > 0 ? (m.meanMs * 1e6) / fn : 0.0;  // ms -> ns
     csv << experiment << ',' << algorithm << ',' << n << ',' << k << ',' << repetitions
-        << ',' << m.meanMs << ',' << m.stdDevMs << ',' << fn << ',' << ratio << ',' << seed << '\n';
+        << ',' << m.meanMs << ',' << m.stdDevMs << ',' << fn << ',' << ratio << ',' << seed
+        << '\n';
 }
 
 void RunE1(std::ostream& csv, std::ostream& log, int n,
@@ -124,8 +125,7 @@ void RunE2(std::ostream& csv, std::ostream& log,
                                    UnionFindMode::ByRankWithCompression};
     auto nothing = [] {};
     for (int n : sizes) {
-        const unsigned seed = kSeed + n;
-        std::mt19937 rng(seed);
+        std::mt19937 rng(kSeed + n);
         std::vector<int> targets = RandomValues(n, n - 1, rng);      // buscas da corrente
         std::vector<int> pairs = RandomValues(4 * n, n - 1, rng);    // carga aleatória
 
@@ -141,7 +141,7 @@ void RunE2(std::ostream& csv, std::ostream& log,
                 sink = sink + total;
             });
             WriteCsvRow(csv, "E2", name + "_corrente", n, 0, repetitions, m,
-                        UnionFindCost(mode, n), seed);
+                        UnionFindCost(mode, n), kSeed + n);
             Report(log, "E2", name + "_corrente", n, 0, m);
 
             // Aleatória: n uniões e n consultas intercaladas, entre pares aleatórios.
@@ -155,7 +155,7 @@ void RunE2(std::ostream& csv, std::ostream& log,
                 sink = sink + total;
             });
             WriteCsvRow(csv, "E2", name + "_aleatoria", n, 0, repetitions, m,
-                        UnionFindCost(mode, n), seed);
+                        UnionFindCost(mode, n), kSeed + n);
             Report(log, "E2", name + "_aleatoria", n, 0, m);
         }
     }
@@ -165,20 +165,19 @@ void RunE4(std::ostream& csv, std::ostream& log,
            const std::vector<int>& sizes, int repetitions) {
     auto nothing = [] {};
     for (int n : sizes) {
-        const unsigned seed = kSeed + n;
-        std::mt19937 rng(seed);
+        std::mt19937 rng(kSeed + n);
         std::vector<int> seq = RandomPermutation(n, rng);
         double lgN = std::log2(n > 1 ? n : 2);
 
         Measurement m = Measure(repetitions, nothing,
                                 [&] { sink = sink + CountInversions(seq); });
-        WriteCsvRow(csv, "E4", "mergesort", n, 0, repetitions, m, n * lgN, seed);
+        WriteCsvRow(csv, "E4", "mergesort", n, 0, repetitions, m, n * lgN, kSeed + n);
         Report(log, "E4", "mergesort", n, 0, m);
 
         m = Measure(repetitions, nothing,
                     [&] { sink = sink + CountInversionsBruteForce(seq); });
         WriteCsvRow(csv, "E4", "forca_bruta", n, 0, repetitions, m,
-                    static_cast<double>(n) * n, seed);
+                    static_cast<double>(n) * n, kSeed + n);
         Report(log, "E4", "forca_bruta", n, 0, m);
     }
 }

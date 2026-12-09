@@ -78,6 +78,11 @@ int main() {
         }
     }
 
+    // Seguidores distintos: "S x x" e linhas repetidas não contam.
+    std::vector<int> g = CountFollowers(3, {{0, 1}, {0, 1}, {1, 1}, {2, 1}});
+    assert(g[1] == 2 && g[0] == 0 && g[2] == 0);
+    assert(CountFollowers(2, {}).size() == 2);
+
     std::puts("teste_influence: OK");
     return 0;
 }

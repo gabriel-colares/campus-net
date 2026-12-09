@@ -4,6 +4,8 @@
 
 #include "influence.hpp"
 
+#include "merge_sort.hpp"
+
 namespace {
 
 // Ordena ids do mais para o menos influente: "a vem antes de b".
@@ -81,4 +83,24 @@ std::vector<int> InfluenceRanking::CurrentTopK() const {
     std::vector<int> result = top_.Items();
     HeapSort(result, BeforeInfluence(followers_));
     return result;
+}
+
+// Cada par (seguido, seguidor) vira uma chave; depois da ordenação, chaves
+// iguais ficam vizinhas e só a primeira conta.
+std::vector<int> CountFollowers(int n, const std::vector<Follow>& follows) {
+    std::vector<long long> keys;
+    keys.reserve(follows.size());
+    for (const Follow& f : follows) {
+        if (f.follower != f.followed) {
+            keys.push_back(1LL * f.followed * n + f.follower);
+        }
+    }
+    MergeSort(keys);
+    std::vector<int> count(n, 0);
+    for (std::size_t i = 0; i < keys.size(); ++i) {
+        if (i == 0 || keys[i] != keys[i - 1]) {
+            ++count[static_cast<int>(keys[i] / n)];
+        }
+    }
+    return count;
 }
