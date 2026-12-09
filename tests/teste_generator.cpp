@@ -1,6 +1,8 @@
-// Testes do gerador de relações, eventos e rankings.
+// Testes dos cinco formatos produzidos pelo gerador de instâncias.
 // Os arquivos gerados precisam ser aceitos pelo leitor do projeto (carregarDados).
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
+#include "dfs.hpp"
+#include "geracao.hpp"
 #include "generator.hpp"
 #include "leitores.hpp"
 #include <cassert>
@@ -12,8 +14,6 @@
 #include <string>
 #include <vector>
 
-static const std::string kData = CAMPUSNET_DATA_DIR;
-
 int main() {
     // Alunos com ids que não são 0..n-1, como pode vir do gerador do Gabriel.
     const int n = 300;
@@ -22,18 +22,13 @@ int main() {
 
     const std::string dir = "t_gerador";
     std::filesystem::create_directories(dir);
-    {
-        std::ofstream alunos(dir + "/alunos.txt");
-        alunos << n << '\n';
-        for (int id : ids) alunos << id << " Aluno_" << id << " Curso 1\n";
-        for (int id : ids) alunos << id << " perfil de teste\n";
-    }
-    std::filesystem::copy_file(kData + "/grade.txt", dir + "/grade.txt",
-                               std::filesystem::copy_options::overwrite_existing);
-
-    // 1. Os três arquivos gerados são aceitos pelo leitor, com as quantidades pedidas.
+    // 1. Os cinco arquivos gerados são aceitos pelo leitor, com as quantidades pedidas.
     std::mt19937 rng(2026);
     {
+        std::ofstream alunos(dir + "/alunos.txt");
+        escreverAlunos(alunos, ids, rng);
+        std::ofstream grade(dir + "/grade.txt");
+        escreverGrade(grade, 10, 45, rng);  // todos os pares possíveis
         std::ofstream relacoes(dir + "/relacoes.txt");
         WriteRelations(relacoes, ids, 2000, 3000, rng);
         std::ofstream eventos(dir + "/eventos.txt");
@@ -45,6 +40,16 @@ int main() {
     assert(dados.alunos.size() == static_cast<std::size_t>(n));
     assert(dados.amizades.size() == 2000 && dados.seguidores.size() == 3000);
     assert(dados.eventos.size() == 500 && dados.rankings.size() == static_cast<std::size_t>(n));
+    assert(dados.disciplinas.size() == 10 && dados.preRequisitos.size() == 45);
+    assert(ordemTopologicaIterativa(dados.grafoGrade).ordem.size() == 10);
+    std::vector<std::vector<bool>> pares(10, std::vector<bool>(10, false));
+    for (const PreRequisito &pre : dados.preRequisitos) {
+        assert(pre.requisito < pre.disciplina && !pares[pre.requisito][pre.disciplina]);
+        pares[pre.requisito][pre.disciplina] = true;
+    }
+    for (const Aluno &aluno : dados.alunos) {
+        assert(aluno.perfil.size() >= 3 && aluno.perfil.size() <= 8);
+    }
 
     // 2. Sem relação de um aluno com ele mesmo; eventos dentro do dia.
     for (const Amizade& a : dados.amizades) assert(a.aluno1 != a.aluno2);
