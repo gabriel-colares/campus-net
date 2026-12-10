@@ -6,7 +6,7 @@
 #include "inversions.hpp"
 #include "leitores.hpp"
 
-void RunRankings(std::istream& in, std::ostream& out, const std::string& dataDir) {
+void RunRankings(const std::string& dataDir, std::istream& in, std::ostream& out) {
     DadosCampus dados;
     if (!LoadCampus(out, dataDir, dados)) return;
     // rankings[i] = ranking do aluno de índice interno i (vazio se não tiver).

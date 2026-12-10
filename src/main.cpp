@@ -15,23 +15,23 @@ int main(int argc, char *argv[])
   {
     const int opcao = menu();
     if (opcao == 1)
-      consultarRede(std::cin, std::cout, pastaDados);
+      consultarRede(pastaDados);
     else if (opcao == 2)
-      consultarSeparacao(std::cin, std::cout, pastaDados);
+      consultarSeparacao(pastaDados);
     else if (opcao == 3)
-      consultarGrade(std::cin, std::cout, pastaDados);
+      consultarGrade(pastaDados);
     else if (opcao == 4)
-      RunCommunities(std::cin, std::cout, pastaDados);
+      RunCommunities(pastaDados);
     else if (opcao == 5)
-      RunInfluence(std::cin, std::cout, pastaDados);
+      RunInfluence(pastaDados);
     else if (opcao == 6)
-      consultarSimilaridade(std::cin, std::cout, pastaDados);
+      consultarSimilaridade(pastaDados);
     else if (opcao == 7)
-      RunSchedule(std::cout, pastaDados);
+      RunSchedule(pastaDados);
     else if (opcao == 8)
-      RunRankings(std::cin, std::cout, pastaDados);
+      RunRankings(pastaDados);
     else if (opcao == 9)
-      RunBenchmark("benchmark.csv", std::cout);
+      RunBenchmark("benchmark.csv");
     else if (opcao == 0)
       return 0;
   }

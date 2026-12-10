@@ -19,7 +19,7 @@
 #define BENCHMARK_HPP
 
 #include <chrono>
-#include <ostream>
+#include <iostream>
 #include <string>
 #include <vector>
 
@@ -83,6 +83,6 @@ void RunE4(std::ostream& csv, std::ostream& log,
 
 // Roda E1 a E4 com os tamanhos do relatório e grava em csvPath.
 // Devolve false (com mensagem em log) se não conseguir criar o arquivo.
-bool RunBenchmark(const std::string& csvPath, std::ostream& log);
+bool RunBenchmark(const std::string& csvPath, std::ostream& log = std::cout);
 
 #endif

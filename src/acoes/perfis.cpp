@@ -57,7 +57,7 @@ static void exibirPerfisSemelhantes(std::ostream &saida, const std::vector<Aluno
   }
 }
 
-void consultarSimilaridade(std::istream &entrada, std::ostream &saida, const std::string &pasta)
+void consultarSimilaridade(const std::string &pasta, std::istream &entrada, std::ostream &saida)
 {
   try
   {

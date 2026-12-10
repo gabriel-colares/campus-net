@@ -3,7 +3,7 @@
 #include "comum.hpp"
 #include "leitores.hpp"
 
-void consultarRede(std::istream &entrada, std::ostream &saida, const std::string &pasta)
+void consultarRede(const std::string &pasta, std::istream &entrada, std::ostream &saida)
 {
   DadosCampus dados;
 

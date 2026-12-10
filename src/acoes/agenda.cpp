@@ -11,7 +11,7 @@ static std::string Clock(int minutes) {
     return TwoDigits(minutes / 60) + ":" + TwoDigits(minutes % 60);
 }
 
-void RunSchedule(std::ostream& out, const std::string& dataDir) {
+void RunSchedule(const std::string& dataDir, std::ostream& out) {
     DadosCampus dados;
     if (!LoadCampus(out, dataDir, dados, false)) return;
     std::vector<Event> events;

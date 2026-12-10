@@ -7,7 +7,7 @@
 #include "comum.hpp"
 #include "leitores.hpp"
 
-void consultarSeparacao(std::istream &entrada, std::ostream &saida, const std::string &pasta)
+void consultarSeparacao(const std::string &pasta, std::istream &entrada, std::ostream &saida)
 {
   try
   {

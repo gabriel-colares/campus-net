@@ -65,7 +65,7 @@ int main()
 
   std::istringstream entrada("PAA\nINEXISTENTE\n\n");
   std::ostringstream saida;
-  consultarGrade(entrada, saida, "data");
+  consultarGrade("data", entrada, saida);
   const std::string texto = saida.str();
   assert(texto.find("Ordem topológica: AED1 -> AED2 -> EDA -> PAA") != std::string::npos);
   assert(texto.find("Pré-requisitos diretos: EDA\n") != std::string::npos);

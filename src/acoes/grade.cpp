@@ -23,7 +23,7 @@ static void exibirCodigosDisciplinas(std::ostream &saida, const std::vector<Disc
   saida << '\n';
 }
 
-void consultarGrade(std::istream &entrada, std::ostream &saida, const std::string &pasta)
+void consultarGrade(const std::string &pasta, std::istream &entrada, std::ostream &saida)
 {
   try
   {

@@ -6,32 +6,38 @@
 #ifndef ACTIONS_HPP
 #define ACTIONS_HPP
 
-#include <istream>
-#include <ostream>
+#include <iostream>
 #include <string>
 
 // RF1: carrega os dados e consulta os graus de seguimento.
-void consultarRede(std::istream &entrada, std::ostream &saida, const std::string &pasta);
+void consultarRede(const std::string &pasta,
+                   std::istream &entrada = std::cin, std::ostream &saida = std::cout);
 
 // RF2: caminho mínimo e camada a uma distância exata na rede de amizades.
-void consultarSeparacao(std::istream &entrada, std::ostream &saida, const std::string &pasta);
+void consultarSeparacao(const std::string &pasta,
+                        std::istream &entrada = std::cin, std::ostream &saida = std::cout);
 
 // RF3: ordem topológica ou ciclo e consulta de pré-requisitos por código.
-void consultarGrade(std::istream &entrada, std::ostream &saida, const std::string &pasta);
+void consultarGrade(const std::string &pasta,
+                    std::istream &entrada = std::cin, std::ostream &saida = std::cout);
 
 // RF4: evolução mensal das comunidades e consultas "x e y estão juntos?".
-void RunCommunities(std::istream& in, std::ostream& out, const std::string& dataDir);
+void RunCommunities(const std::string &dataDir,
+                    std::istream &in = std::cin, std::ostream &out = std::cout);
 
 // RF5: Top-K mais influentes, novo seguidor e ranking completo.
-void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDir);
+void RunInfluence(const std::string &dataDir,
+                  std::istream &in = std::cin, std::ostream &out = std::cout);
 
 // RF6: compara dois perfis e lista os cinco alunos mais parecidos.
-void consultarSimilaridade(std::istream &entrada, std::ostream &saida, const std::string &pasta);
+void consultarSimilaridade(const std::string &pasta,
+                           std::istream &entrada = std::cin, std::ostream &saida = std::cout);
 
 // RF7: agenda máxima de eventos sem sobreposição.
-void RunSchedule(std::ostream& out, const std::string& dataDir);
+void RunSchedule(const std::string &dataDir, std::ostream &out = std::cout);
 
 // RF8: inversões entre os rankings de dois alunos.
-void RunRankings(std::istream& in, std::ostream& out, const std::string& dataDir);
+void RunRankings(const std::string &dataDir,
+                 std::istream &in = std::cin, std::ostream &out = std::cout);
 
 #endif

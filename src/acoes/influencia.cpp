@@ -28,7 +28,7 @@ static void PrintTopK(std::ostream& out, const std::vector<int>& ranks, const In
     }
 }
 
-void RunInfluence(std::istream& in, std::ostream& out, const std::string& dataDir) {
+void RunInfluence(const std::string& dataDir, std::istream& in, std::ostream& out) {
     DadosCampus dados;
     if (!LoadCampus(out, dataDir, dados)) return;
     int n = static_cast<int>(dados.alunos.size());

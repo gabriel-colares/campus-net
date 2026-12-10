@@ -45,7 +45,7 @@ int main() {
     // RF4: evolução mensal e consultas.
     std::istringstream in4("0 11\n0 9\n99 1\n\n");
     std::ostringstream out4;
-    RunCommunities(in4, out4, kData);
+    RunCommunities(kData, in4, out4);
     std::string s4 = out4.str();
     assert(Has(s4, "2026-02: 10 comunidades, a maior com 3 alunos"));
     assert(Has(s4, "2026-04: 7 comunidades, a maior com 6 alunos"));
@@ -56,7 +56,7 @@ int main() {
     // RF5: Top-3, novo seguidor e ranking completo.
     std::istringstream in5("0\n3\ns 0 2\ns 0 2\ns 1 1\nr\n\n");
     std::ostringstream out5;
-    RunInfluence(in5, out5, kData);
+    RunInfluence(kData, in5, out5);
     std::string s5 = out5.str();
     assert(Has(s5, "K deve ser um inteiro maior que zero"));
     assert(Has(s5, "1. Gabriel Soares Colares (5) - 5 seguidores"));
@@ -69,19 +69,19 @@ int main() {
     // RF5: K maior que n.
     std::istringstream in5b("50\n\n");
     std::ostringstream out5b;
-    RunInfluence(in5b, out5b, kData);
+    RunInfluence(kData, in5b, out5b);
     assert(Has(out5b.str(), "mostrando todos os 12") && Has(out5b.str(), "Top-12 alunos"));
 
     // RF7: agenda máxima.
     std::ostringstream out7;
-    RunSchedule(out7, kData);
+    RunSchedule(kData, out7);
     assert(Has(out7.str(), "Agenda máxima: 7 de 10 eventos"));
     assert(Has(out7.str(), "08:00-09:00  Abertura_do_Campus"));
 
     // RF8: inversões.
     std::istringstream in8("0 1\n0 2\n0 3\n\n");
     std::ostringstream out8;
-    RunRankings(in8, out8, kData);
+    RunRankings(kData, in8, out8);
     std::string s8 = out8.str();
     assert(Has(s8, "Inversões entre Amarildo da Silva Chagas Júnior (0) e Ana Beatriz Sotero Mendonça (1): 45 (de no máximo 45 pares)"));
     assert(Has(s8, "Antonio Kassio Aragão da Cunha (2): 0"));
@@ -103,7 +103,7 @@ int main() {
 
     std::istringstream inIds4("111 100\n0 11\n\n");
     std::ostringstream outIds4;
-    RunCommunities(inIds4, outIds4, ids);
+    RunCommunities(ids, inIds4, outIds4);
     std::string t4 = outIds4.str();
     assert(Has(t4, "2026-08: 1 comunidade, a maior com 12 alunos"));
     assert(Has(t4, "(confere)"));
@@ -113,7 +113,7 @@ int main() {
     // RF5: mesmo Top-3; no empate (0 seguidores), o menor id original vem primeiro.
     std::istringstream inIds5("12\ns 111 109\n\n");
     std::ostringstream outIds5;
-    RunInfluence(inIds5, outIds5, ids);
+    RunInfluence(ids, inIds5, outIds5);
     std::string t5 = outIds5.str();
     assert(Has(t5, "1. Gabriel Soares Colares (106) - 5 seguidores"));
     assert(Has(t5, "3. Antonio Kassio Aragão da Cunha (109) - 3 seguidores"));
@@ -124,7 +124,7 @@ int main() {
     // RF8: os mesmos resultados com os ids novos.
     std::istringstream inIds8("111 110\n111 108\n\n");
     std::ostringstream outIds8;
-    RunRankings(inIds8, outIds8, ids);
+    RunRankings(ids, inIds8, outIds8);
     std::string t8 = outIds8.str();
     assert(Has(t8, "Ana Beatriz Sotero Mendonça (110): 45 (de no máximo 45 pares)"));
     assert(Has(t8, "Breno Daniel Barboza Ribeiro (108): 9"));
@@ -132,7 +132,7 @@ int main() {
     // Pasta de dados inexistente: mensagem de erro, sem travar.
     std::istringstream empty("");
     std::ostringstream outErr;
-    RunCommunities(empty, outErr, "pasta_que_nao_existe");
+    RunCommunities("pasta_que_nao_existe", empty, outErr);
     assert(Has(outErr.str(), "Erro ao carregar dados") && Has(outErr.str(), "não foi possível abrir"));
 
     std::puts("teste_actions: OK");
