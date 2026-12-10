@@ -49,62 +49,50 @@ static void consultarGraus(const DadosCampus &dados)
 }
 
 // Uso: CampusNet [pasta_dos_dados]   (padrão: data)
-int main(int argc, char* argv[])
+int main(int argc, char *argv[])
 {
-  std::string dataDir = argc > 1 ? argv[1] : "data";
+  const std::string pastaDados = argc > 1 ? argv[1] : "data";
 
   std::cout << "CampusNet - Rede Social Acadêmica\n";
 
   while (true)
   {
-    int opcao = menu();
-    switch (opcao)
+    const int opcao = menu();
+    if (opcao == 1)
     {
-      case 0:
-        return 0;
-      case 1:
-        try
-        {
-          const DadosCampus dados = carregarDados(dataDir);
-          std::cout << "Dados carregados:\n"
-                    << dados.alunos.size() << " aluno(s), " << dados.amizades.size()
-                    << " amizade(s), " << dados.seguidores.size() << " relação(ões) de seguimento\n"
-                    << dados.disciplinas.size() << " disciplina(s), " << dados.preRequisitos.size()
-                    << " pré-requisito(s), " << dados.eventos.size() << " evento(s), "
-                    << dados.rankings.size() << " ranking(s)\n";
-          consultarGraus(dados);
-        }
-        catch (const std::runtime_error &erro)
-        {
-          std::cout << "Erro ao carregar dados: " << erro.what() << '\n';
-        }
-        break;
-      case 2:
-        consultarSeparacao(std::cin, std::cout, dataDir);
-        break;
-      case 3:
-        consultarGrade(std::cin, std::cout, dataDir);
-        break;
-      case 4:
-        RunCommunities(std::cin, std::cout, dataDir);
-        break;
-      case 5:
-        RunInfluence(std::cin, std::cout, dataDir);
-        break;
-      case 6:
-        consultarSimilaridade(std::cin, std::cout, dataDir);
-        break;
-      case 7:
-        RunSchedule(std::cout, dataDir);
-        break;
-      case 8:
-        RunRankings(std::cin, std::cout, dataDir);
-        break;
-      case 9:
-        RunBenchmark("benchmark.csv", std::cout);
-        break;
-      default:
-        std::cout << "RF" << opcao << " em desenvolvimento.\n";
+      try
+      {
+        const DadosCampus dados = carregarDados(pastaDados);
+        std::cout << "Dados carregados:\n"
+                  << dados.alunos.size() << " aluno(s), " << dados.amizades.size()
+                  << " amizade(s), " << dados.seguidores.size() << " relação(ões) de seguimento\n"
+                  << dados.disciplinas.size() << " disciplina(s), " << dados.preRequisitos.size()
+                  << " pré-requisito(s), " << dados.eventos.size() << " evento(s), "
+                  << dados.rankings.size() << " ranking(s)\n";
+        consultarGraus(dados);
+      }
+      catch (const std::runtime_error &erro)
+      {
+        std::cout << "Erro ao carregar dados: " << erro.what() << '\n';
+      }
     }
+    else if (opcao == 2)
+      consultarSeparacao(std::cin, std::cout, pastaDados);
+    else if (opcao == 3)
+      consultarGrade(std::cin, std::cout, pastaDados);
+    else if (opcao == 4)
+      RunCommunities(std::cin, std::cout, pastaDados);
+    else if (opcao == 5)
+      RunInfluence(std::cin, std::cout, pastaDados);
+    else if (opcao == 6)
+      consultarSimilaridade(std::cin, std::cout, pastaDados);
+    else if (opcao == 7)
+      RunSchedule(std::cout, pastaDados);
+    else if (opcao == 8)
+      RunRankings(std::cin, std::cout, pastaDados);
+    else if (opcao == 9)
+      RunBenchmark("benchmark.csv", std::cout);
+    else if (opcao == 0)
+      return 0;
   }
 }
