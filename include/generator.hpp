@@ -22,8 +22,9 @@
 
 // relacoes.txt: friendships linhas "A x y AAAA-MM-DD" e follows linhas "S x y",
 // misturadas em ordem aleatória, entre pares de alunos distintos sorteados de ids.
+// Os seguimentos não se repetem: follows não pode exceder n * (n - 1).
 // As datas caem em 2026 (dia de 1 a 28, válido em qualquer mês).
-// Exige pelo menos 2 alunos se houver alguma relação. Complexidade: Θ(m), m = relações.
+// Exige pelo menos 2 alunos se houver relação. Tempo esperado O(m), espaço O(follows).
 void WriteRelations(std::ostream& out, const std::vector<int>& ids, long long friendships,
                     long long follows, std::mt19937& rng);
 

@@ -4,6 +4,7 @@
 #include "dfs.hpp"
 #include "geracao.hpp"
 #include "generator.hpp"
+#include "influence.hpp"
 #include "leitores.hpp"
 #include <cassert>
 #include <cstdio>
@@ -56,6 +57,26 @@ int main() {
     for (const Seguimento& s : dados.seguidores) assert(s.seguidor != s.seguido);
     for (const Evento& e : dados.eventos) assert(0 <= e.inicio && e.inicio <= e.fim && e.fim <= 1440);
 
+    // Repetições e autoseguimento não alteram a rede nem a influência.
+    {
+        const Seguimento& existente = dados.seguidores.front();
+        std::ofstream relacoes(dir + "/relacoes.txt", std::ios::app);
+        relacoes << "S " << ids[existente.seguidor] << ' ' << ids[existente.seguido] << '\n'
+                 << "S " << ids[existente.seguidor] << ' ' << ids[existente.seguidor] << '\n';
+    }
+    const DadosCampus comRepeticoes = carregarDados(dir);
+    assert(comRepeticoes.seguidores.size() == dados.seguidores.size());
+    std::vector<Follow> follows;
+    for (const Seguimento& s : comRepeticoes.seguidores) {
+        follows.push_back({s.seguidor, s.seguido});
+    }
+    const auto influencia = CountFollowers(n, follows);
+    for (int i = 0; i < n; ++i) {
+        assert(comRepeticoes.grafoSeguidores.grauEntrada(i) == dados.grafoSeguidores.grauEntrada(i));
+        assert(comRepeticoes.grafoSeguidores.grauSaida(i) == dados.grafoSeguidores.grauSaida(i));
+        assert(comRepeticoes.grafoSeguidores.grauEntrada(i) == static_cast<std::size_t>(influencia[i]));
+    }
+
     // 3. Mesma semente, mesmos arquivos; semente diferente, arquivos diferentes.
     std::mt19937 r1(7), r2(7), r3(8);
     std::ostringstream o1, o2, o3;
@@ -68,6 +89,9 @@ int main() {
     std::ostringstream none, noEvents;
     WriteRelations(none, {5}, 10, 10, rng);
     assert(none.str().empty());
+    std::ostringstream todosPares;
+    WriteRelations(todosPares, {5, 9}, 0, 2, rng);
+    assert(todosPares.str() == "S 5 9\nS 9 5\n");
     WriteEvents(noEvents, 0, rng);
     assert(noEvents.str() == "0\n");
 

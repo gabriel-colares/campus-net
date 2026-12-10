@@ -5,7 +5,10 @@
 
 #include "generator.hpp"
 
+#include <stdexcept>
 #include <string>
+
+#include "indice.hpp"
 
 namespace {
 
@@ -28,19 +31,34 @@ void WriteRelations(std::ostream& out, const std::vector<int>& ids, long long fr
                     long long follows, std::mt19937& rng) {
     int n = static_cast<int>(ids.size());
     if (n < 2) return;  // sem dois alunos distintos não há relação possível
+    const long long totalFollows = static_cast<long long>(n) * (n - 1);
+    if (follows > totalFollows) {
+        throw std::invalid_argument("seguimentos excedem os pares possíveis");
+    }
+    Indice<long long> chosenFollows;
     std::uniform_int_distribution<int> month(1, 12), day(1, 28);
     // Invariante: depois de cada linha, faltam exatamente friendships amizades e
     // follows seguimentos; o próximo tipo é sorteado na proporção do que falta,
     // então os dois tipos saem misturados e os totais batem no fim.
     while (friendships + follows > 0) {
         std::uniform_int_distribution<long long> kind(1, friendships + follows);
-        int a, b;
-        DistinctPair(n, rng, a, b);
         if (kind(rng) <= friendships) {
+            int a, b;
+            DistinctPair(n, rng, a, b);
             out << "A " << ids[a] << ' ' << ids[b] << " 2026-" << TwoDigits(month(rng)) << '-'
                 << TwoDigits(day(rng)) << '\n';
             --friendships;
         } else {
+            // Amostragem de Floyd: o limite ainda não foi escolhido. Cada
+            // origem ocupa n-1 posições, pulando o seguimento para si mesma.
+            const long long limit = totalFollows - follows;
+            std::uniform_int_distribution<long long> pick(0, limit);
+            const long long candidate = pick(rng);
+            const long long pair = chosenFollows.buscar(candidate) == -1 ? candidate : limit;
+            chosenFollows.inserir(pair, 0);
+            const int a = static_cast<int>(pair / (n - 1));
+            const int offset = static_cast<int>(pair % (n - 1));
+            const int b = offset >= a ? offset + 1 : offset;
             out << "S " << ids[a] << ' ' << ids[b] << '\n';
             --follows;
         }
