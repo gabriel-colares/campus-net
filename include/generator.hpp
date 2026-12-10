@@ -10,7 +10,6 @@
 // Referências:
 //  - Enunciado do Projeto B, seções 4 (formatos) e 5 (gerador de instâncias).
 //  - CLRS 3ª ed., seção 5.3 (permutação aleatória uniforme por Fisher-Yates).
-// Implementação escrita com auxílio de IA (Claude, Anthropic); revisada pelo autor.
 // Autor: Eduardo Bandeira
 
 #ifndef GENERATOR_HPP

@@ -13,7 +13,6 @@
 //  - CLRS 3ª ed.: cap. 6 (heap), seção 21.3 (heurísticas de union-find),
 //    problema 2-4 (inversões).
 //  - Desvio padrão amostral (divisor r - 1).
-// Implementação escrita com auxílio de IA (Claude, Anthropic); revisada pelo autor.
 // Autor: Eduardo Bandeira
 
 #ifndef BENCHMARK_HPP
