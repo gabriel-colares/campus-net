@@ -8,17 +8,6 @@
 #include "leitores.hpp"
 #include "menu.hpp"
 
-#ifdef _WIN32
-// Só para o terminal do Windows mostrar acentos (ver main).
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#ifndef NOMINMAX  // o g++ do MinGW já define
-#define NOMINMAX
-#endif
-#include <windows.h>
-#endif
-
 static void consultarGraus(const DadosCampus &dados)
 {
   if (dados.alunos.empty())
@@ -63,13 +52,6 @@ static void consultarGraus(const DadosCampus &dados)
 int main(int argc, char* argv[])
 {
   std::string dataDir = argc > 1 ? argv[1] : "data";
-
-#ifdef _WIN32
-  // Os textos e os nomes em alunos.txt estão em UTF-8; sem isto o terminal do
-  // Windows mostra "Acad├¬mica" em vez de "Acadêmica".
-  SetConsoleOutputCP(CP_UTF8);
-  SetConsoleCP(CP_UTF8);
-#endif
 
   std::cout << "CampusNet - Rede Social Acadêmica\n";
 
