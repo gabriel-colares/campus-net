@@ -31,9 +31,12 @@ static bool dataValida(const std::string &data)
 }
 
 // As relações aceitas preservam a ordem de entrada dentro de cada tipo.
-// Tempo esperado linear no arquivo.
+// Cada seguimento entre alunos distintos entra na rede uma única vez.
+// Tempo esperado linear no arquivo; espaço O(s) para s seguimentos distintos.
 void lerRelacoes(Arquivo arquivo, DadosCampus &dados, const Indice<int> &indices)
 {
+  const long long quantidadeAlunos = dados.alunos.size();
+  Indice<long long> seguimentos;
   std::vector<std::string> campos;
   while (arquivo.proximaLinha(campos))
   {
@@ -65,12 +68,13 @@ void lerRelacoes(Arquivo arquivo, DadosCampus &dados, const Indice<int> &indices
       relacao.data = campos[3];
       dados.amizades.push_back(std::move(relacao));
     }
-    else
+    else if (primeiroAluno != segundoAluno)
     {
-      Seguimento relacao;
-      relacao.seguidor = primeiroAluno;
-      relacao.seguido = segundoAluno;
-      dados.seguidores.push_back(relacao);
+      const long long chave = primeiroAluno * quantidadeAlunos + segundoAluno;
+      if (seguimentos.inserir(chave, 0))
+      {
+        dados.seguidores.push_back({primeiroAluno, segundoAluno});
+      }
     }
   }
 }

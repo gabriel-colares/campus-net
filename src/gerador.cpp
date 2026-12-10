@@ -58,6 +58,11 @@ int main(int argc, char *argv[])
     std::cerr << "Erro: as relações exigem pelo menos dois alunos e uma soma de quantidades válida.\n";
     return 1;
   }
+  if (seguimentos > static_cast<long long>(alunos) * (alunos - 1))
+  {
+    std::cerr << "Erro: a quantidade de seguimentos excede os pares distintos de alunos possíveis.\n";
+    return 1;
+  }
   const long long maximoPreRequisitos = static_cast<long long>(disciplinas) * (disciplinas - 1) / 2;
   if (preRequisitos > maximoPreRequisitos || itensRanking < 10 || itensRanking > 1000)
   {
