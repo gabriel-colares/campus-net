@@ -10,6 +10,9 @@
 #include <ostream>
 #include <string>
 
+// RF1: carrega os dados e consulta os graus de seguimento.
+void consultarRede(std::istream &entrada, std::ostream &saida, const std::string &pasta);
+
 // RF2: caminho mínimo e camada a uma distância exata na rede de amizades.
 void consultarSeparacao(std::istream &entrada, std::ostream &saida, const std::string &pasta);
 

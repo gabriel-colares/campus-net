@@ -12,7 +12,15 @@ add_library(campusnet_core STATIC
   src/schedule.cpp
   src/influence.cpp
   src/communities.cpp
-  src/actions.cpp
+  src/acoes/agenda.cpp
+  src/acoes/comum.cpp
+  src/acoes/comunidades.cpp
+  src/acoes/grade.cpp
+  src/acoes/influencia.cpp
+  src/acoes/perfis.cpp
+  src/acoes/rankings.cpp
+  src/acoes/rede.cpp
+  src/acoes/separacao.cpp
   src/benchmark.cpp
   src/benchmark_lcs.cpp
   src/generator.cpp

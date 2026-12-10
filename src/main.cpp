@@ -1,54 +1,10 @@
 #include <iostream>
-#include <sstream>
-#include <stdexcept>
 #include <string>
 
 #include "actions.hpp"
 #include "benchmark.hpp"
-#include "leitores.hpp"
 #include "menu.hpp"
 
-static void consultarGraus(const DadosCampus &dados)
-{
-  if (dados.alunos.empty())
-  {
-    std::cout << "Não há alunos cadastrados para consultar.\n";
-    return;
-  }
-
-  std::string linha;
-  while (true)
-  {
-    std::cout << "ID do aluno para consultar os graus (Enter para voltar): ";
-    if (!std::getline(std::cin, linha) || linha.find_first_not_of(" \t\r") == std::string::npos)
-    {
-      return;
-    }
-
-    std::istringstream entrada(linha);
-    int id;
-    std::string extra;
-    if (!(entrada >> id) || entrada >> extra)
-    {
-      std::cout << "ID inválido. Digite um número inteiro.\n";
-      continue;
-    }
-
-    const int indice = dados.indicesAlunos.buscar(id);
-    if (indice == -1)
-    {
-      std::cout << "Aluno com ID " << id << " não encontrado.\n";
-      continue;
-    }
-
-    const Aluno &aluno = dados.alunos[indice];
-    std::cout << "Aluno " << aluno.id << " (" << aluno.nome << "):\n"
-              << "  Grau de entrada (seguidores): " << dados.grafoSeguidores.grauEntrada(indice) << '\n'
-              << "  Grau de saída (contas seguidas): " << dados.grafoSeguidores.grauSaida(indice) << '\n';
-  }
-}
-
-// Uso: CampusNet [pasta_dos_dados]   (padrão: data)
 int main(int argc, char *argv[])
 {
   const std::string pastaDados = argc > 1 ? argv[1] : "data";
@@ -59,23 +15,7 @@ int main(int argc, char *argv[])
   {
     const int opcao = menu();
     if (opcao == 1)
-    {
-      try
-      {
-        const DadosCampus dados = carregarDados(pastaDados);
-        std::cout << "Dados carregados:\n"
-                  << dados.alunos.size() << " aluno(s), " << dados.amizades.size()
-                  << " amizade(s), " << dados.seguidores.size() << " relação(ões) de seguimento\n"
-                  << dados.disciplinas.size() << " disciplina(s), " << dados.preRequisitos.size()
-                  << " pré-requisito(s), " << dados.eventos.size() << " evento(s), "
-                  << dados.rankings.size() << " ranking(s)\n";
-        consultarGraus(dados);
-      }
-      catch (const std::runtime_error &erro)
-      {
-        std::cout << "Erro ao carregar dados: " << erro.what() << '\n';
-      }
-    }
+      consultarRede(std::cin, std::cout, pastaDados);
     else if (opcao == 2)
       consultarSeparacao(std::cin, std::cout, pastaDados);
     else if (opcao == 3)
