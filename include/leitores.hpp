@@ -80,6 +80,6 @@ void lerGrade(Arquivo arquivo, DadosCampus &dados);
 void lerEventos(Arquivo arquivo, DadosCampus &dados);
 void lerRankings(Arquivo arquivo, DadosCampus &dados, const Indice<int> &indices);
 
-DadosCampus carregarDados(const std::string &pasta = "data");
+DadosCampus carregarDados(const std::string &pasta = "dados");
 
 #endif

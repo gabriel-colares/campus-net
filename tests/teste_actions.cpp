@@ -1,4 +1,4 @@
-// Testes das opções 4, 5, 7 e 8 do menu, com os arquivos de data/.
+// Testes das opções 4, 5, 7 e 8 do menu, com os arquivos de dados/.
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
 #include "actions.hpp"
 #include <cassert>
@@ -15,7 +15,7 @@ static bool Has(const std::string& text, const std::string& part) {
     return text.find(part) != std::string::npos;
 }
 
-// Id novo do aluno i de data/: 111 - i, ou seja, ids de 111 a 100 em ordem decrescente.
+// Id novo do aluno i de dados/: 111 - i, ou seja, ids de 111 a 100 em ordem decrescente.
 static std::string NewId(const std::string& oldId) {
     return std::to_string(111 - std::stoi(oldId));
 }

@@ -99,7 +99,7 @@ add_test(NAME teste_communities COMMAND teste_communities)
 add_executable(teste_actions tests/teste_actions.cpp)
 target_link_libraries(teste_actions PRIVATE campusnet_core)
 target_compile_options(teste_actions PRIVATE -UNDEBUG)
-target_compile_definitions(teste_actions PRIVATE CAMPUSNET_DATA_DIR="${CMAKE_SOURCE_DIR}/data")
+target_compile_definitions(teste_actions PRIVATE CAMPUSNET_DATA_DIR="${CMAKE_SOURCE_DIR}/dados")
 add_test(NAME teste_actions COMMAND teste_actions)
 
 add_executable(teste_benchmark tests/teste_benchmark.cpp)

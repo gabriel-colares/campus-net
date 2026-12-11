@@ -7,7 +7,7 @@
 
 int main(int argc, char *argv[])
 {
-  const std::string pastaDados = argc > 1 ? argv[1] : "data";
+  const std::string pastaDados = argc > 1 ? argv[1] : "dados";
 
   std::cout << "CampusNet - Rede Social Acadêmica\n";
 

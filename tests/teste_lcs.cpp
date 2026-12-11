@@ -31,7 +31,7 @@ int main()
 
   std::istringstream entrada("c 0 5\nt 0\nc 0 999\n\n");
   std::ostringstream saida;
-  consultarSimilaridade("data", entrada, saida);
+  consultarSimilaridade("dados", entrada, saida);
   const std::string texto = saida.str();
   assert(texto.find("Subsequência comum (4 palavras): programacao grafos algoritmos pesquisa\n"
                     "Similaridade: 0.8\n") != std::string::npos);

@@ -29,7 +29,7 @@ int main()
 
   std::istringstream entrada("c 0 4\nd 0 2\nd 0 -1\nc 0 99\n\n");
   std::ostringstream saida;
-  consultarSeparacao("data", entrada, saida);
+  consultarSeparacao("dados", entrada, saida);
   const std::string texto = saida.str();
   assert(texto.find("Graus: 4\nCadeia: 0 -> 1 -> 2 -> 3 -> 4") != std::string::npos);
   assert(texto.find("Alunos a 2 grau(s) de 0: 2\n") != std::string::npos);
