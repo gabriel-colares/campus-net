@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "acoes/actions.hpp"
+#include "leitores/leitores.hpp"
 
 int main()
 {
@@ -63,12 +64,33 @@ int main()
   assert(vaziaRecursiva.ordem.empty() && vaziaRecursiva.ciclo.empty());
   assert(vaziaIterativa.ordem.empty() && vaziaIterativa.ciclo.empty());
 
-  std::istringstream entrada("PAA\nINEXISTENTE\n\n");
+  const auto campus = carregarDados();
+  const auto ordem = ordemTopologicaIterativa(campus.grafoGrade);
+  assert(campus.disciplinas.size() == 46 && campus.preRequisitos.size() == 44);
+  assert(ordem.ciclo.empty() && ordem.ordem.size() == campus.disciplinas.size());
+  assert(ordem.ordem == ordemTopologicaRecursiva(campus.grafoGrade).ordem);
+  std::vector<int> posicoesCampus(campus.disciplinas.size(), -1);
+  for (std::size_t i = 0; i < ordem.ordem.size(); ++i)
+  {
+    const int disciplina = ordem.ordem[i];
+    assert(disciplina >= 0 && disciplina < 46 && posicoesCampus[disciplina] == -1);
+    posicoesCampus[disciplina] = static_cast<int>(i);
+  }
+  for (const auto &ligacao : campus.preRequisitos)
+  {
+    assert(posicoesCampus[ligacao.requisito] < posicoesCampus[ligacao.disciplina]);
+  }
+
+  std::istringstream entrada("PAA\nTCC\nATP\nINEXISTENTE\n\n");
   std::ostringstream saida;
   consultarGrade("dados", entrada, saida);
   const std::string texto = saida.str();
-  assert(texto.find("Ordem topológica: AED1 -> AED2 -> EDA -> PAA") != std::string::npos);
-  assert(texto.find("Pré-requisitos diretos: EDA\n") != std::string::npos);
-  assert(texto.find("Pré-requisitos indiretos: AED1, AED2\n") != std::string::npos);
+  assert(texto.find("Ordem topológica: ") != std::string::npos);
+  assert(texto.find("Pré-requisitos diretos: CDVV, TG\n"
+                    "Pré-requisitos indiretos: ATP, CDI, MD, EDB, EDA\n") != std::string::npos);
+  assert(texto.find("Pré-requisitos diretos: IARN, PTAB, DAW, MPC\n"
+                    "Pré-requisitos indiretos: ATP, PE, PAD, EDB, FMPB, ES, EDA\n") != std::string::npos);
+  assert(texto.find("Pré-requisitos diretos: nenhum\n"
+                    "Pré-requisitos indiretos: nenhum\n") != std::string::npos);
   assert(texto.find("Disciplina INEXISTENTE não encontrada.") != std::string::npos);
 }

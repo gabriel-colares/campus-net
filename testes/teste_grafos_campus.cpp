@@ -31,13 +31,14 @@ int main()
   }
   assert(origens[aluno0] && origens[aluno1] && origens[aluno4]);
 
-  const int aed1 = dados.indicesDisciplinas.buscar("AED1");
-  const int aed2 = dados.indicesDisciplinas.buscar("AED2");
+  const int atp = dados.indicesDisciplinas.buscar("ATP");
+  const int edb = dados.indicesDisciplinas.buscar("EDB");
   const int eda = dados.indicesDisciplinas.buscar("EDA");
-  assert(aed1 >= 0 && aed2 >= 0 && eda >= 0);
+  assert(atp >= 0 && edb >= 0 && eda >= 0);
   const Grafo &grade = dados.grafoGrade;
   assert(grade.quantidadeVertices() == dados.disciplinas.size());
-  assert(grade.arco(grade.primeiraSaida(aed1)).destino == aed2);
-  assert(grade.arco(grade.primeiraEntrada(eda)).origem == aed2);
-  assert(grade.primeiraEntrada(aed1) == Grafo::semArco);
+  assert(grade.grauSaida(atp) == 2);
+  assert(grade.arco(grade.primeiraEntrada(edb)).origem == atp);
+  assert(grade.arco(grade.primeiraEntrada(eda)).origem == edb);
+  assert(grade.primeiraEntrada(atp) == Grafo::semArco);
 }
