@@ -8,10 +8,6 @@ add_compile_options(-Wall -Wextra)
 
 add_library(campusnet_core STATIC
   src/aritmetica.cpp
-  src/inversions.cpp
-  src/schedule.cpp
-  src/influence.cpp
-  src/communities.cpp
   src/acoes/agenda.cpp
   src/acoes/comum.cpp
   src/acoes/comunidades.cpp
@@ -21,22 +17,26 @@ add_library(campusnet_core STATIC
   src/acoes/rankings.cpp
   src/acoes/rede.cpp
   src/acoes/separacao.cpp
-  src/benchmark.cpp
-  src/benchmark_lcs.cpp
-  src/generator.cpp
-  src/geracao.cpp
-  src/arquivo.cpp
-  src/grafo.cpp
-  src/bfs.cpp
-  src/dfs.cpp
-  src/lcs.cpp
-  src/componentes.cpp
-  src/leitores.cpp
+  src/algoritmos/influence.cpp
+  src/algoritmos/inversions.cpp
+  src/algoritmos/lcs.cpp
+  src/algoritmos/schedule.cpp
+  src/benchmark/benchmark.cpp
+  src/benchmark/benchmark_lcs.cpp
+  src/gerador/generator.cpp
+  src/gerador/geracao.cpp
+  src/grafos/bfs.cpp
+  src/grafos/communities.cpp
+  src/grafos/componentes.cpp
+  src/grafos/dfs.cpp
+  src/grafos/grafo.cpp
   src/leitores/alunos.cpp
-  src/leitores/relacoes.cpp
-  src/leitores/grade.cpp
+  src/leitores/arquivo.cpp
   src/leitores/eventos.cpp
+  src/leitores/grade.cpp
+  src/leitores/leitores.cpp
   src/leitores/rankings.cpp
+  src/leitores/relacoes.cpp
 )
 target_include_directories(campusnet_core PUBLIC include)
 
@@ -46,7 +46,7 @@ add_executable(CampusNet
 )
 target_link_libraries(CampusNet PRIVATE campusnet_core)
 
-add_executable(gerador src/gerador.cpp)
+add_executable(gerador src/gerador/gerador.cpp)
 target_link_libraries(gerador PRIVATE campusnet_core)
 
 enable_testing()
