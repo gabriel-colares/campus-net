@@ -9,8 +9,6 @@
 #include <string>
 #include <vector>
 
-static const std::string kData = CAMPUSNET_DATA_DIR;
-
 static bool Has(const std::string& text, const std::string& part) {
     return text.find(part) != std::string::npos;
 }
@@ -41,7 +39,9 @@ static void CopyWithIds(const std::string& from, const std::string& to,
     }
 }
 
-int main() {
+int main(int, char* argv[]) {
+    const std::string kData = "dados";
+
     // RF4: evolução mensal e consultas.
     std::istringstream in4("0 11\n0 9\n99 1\n\n");
     std::ostringstream out4;
@@ -93,7 +93,9 @@ int main() {
 
     // Ids que não são 0..n-1 (de 111 a 100, em ordem decrescente no arquivo):
     // as opções 4, 5 e 8 aceitam os mesmos ids da opção 1.
-    const std::string ids = "t_ids_111_100";
+    // Mantém os arquivos gerados junto ao executável, fora da raiz do projeto.
+    const auto pastaBuild = std::filesystem::absolute(argv[0]).parent_path();
+    const std::string ids = (pastaBuild / "t_ids_111_100").string();
     std::filesystem::create_directories(ids);
     CopyWithIds(kData + "/alunos.txt", ids + "/alunos.txt", {0}, 1, 24);
     CopyWithIds(kData + "/relacoes.txt", ids + "/relacoes.txt", {1, 2}, 0, 1000);

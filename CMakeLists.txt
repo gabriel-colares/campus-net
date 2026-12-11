@@ -83,27 +83,29 @@ add_executable(teste_communities testes/teste_communities.cpp)
 add_test(NAME teste_communities COMMAND teste_communities)
 
 add_executable(teste_actions testes/teste_actions.cpp)
-target_compile_definitions(teste_actions PRIVATE CAMPUSNET_DATA_DIR="${CMAKE_SOURCE_DIR}/dados")
 add_test(NAME teste_actions COMMAND teste_actions)
 
 add_executable(teste_benchmark testes/teste_benchmark.cpp)
 add_test(NAME teste_benchmark COMMAND teste_benchmark)
 
 add_executable(teste_grafos_campus testes/teste_grafos_campus.cpp)
-add_test(NAME teste_grafos_campus COMMAND teste_grafos_campus
-  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+add_test(NAME teste_grafos_campus COMMAND teste_grafos_campus)
 
 add_executable(teste_componentes testes/teste_componentes.cpp)
 add_test(NAME teste_componentes COMMAND teste_componentes)
 
 add_executable(teste_bfs testes/teste_bfs.cpp)
-add_test(NAME teste_bfs COMMAND teste_bfs WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+add_test(NAME teste_bfs COMMAND teste_bfs)
 
 add_executable(teste_dfs testes/teste_dfs.cpp)
-add_test(NAME teste_dfs COMMAND teste_dfs WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+add_test(NAME teste_dfs COMMAND teste_dfs)
 
 add_executable(teste_lcs testes/teste_lcs.cpp)
-add_test(NAME teste_lcs COMMAND teste_lcs WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+add_test(NAME teste_lcs COMMAND teste_lcs)
 
 add_executable(teste_generator testes/teste_generator.cpp)
 add_test(NAME teste_generator COMMAND teste_generator)
+
+# Estes testes leem dados/ diretamente da raiz do projeto.
+set_tests_properties(teste_actions teste_grafos_campus teste_bfs teste_dfs teste_lcs
+  PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
