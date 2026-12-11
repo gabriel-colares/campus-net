@@ -1,9 +1,9 @@
-#include "leitores.hpp"
+#include "leitores/leitores.hpp"
 
 #include <utility>
 
-#include "arquivo.hpp"
-#include "indice.hpp"
+#include "leitores/arquivo.hpp"
+#include "estruturas/indice.hpp"
 
 // Cada cadastro tem um índice único e cada perfil preenche esse índice uma vez.
 // Tempo esperado linear no arquivo; espaço auxiliar O(n).

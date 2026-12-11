@@ -1,6 +1,6 @@
 // Testes do RF7 (agenda gulosa pelo menor término).
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
-#include "schedule.hpp"
+#include "algoritmos/schedule.hpp"
 #include <cassert>
 #include <cstdio>
 #include <random>

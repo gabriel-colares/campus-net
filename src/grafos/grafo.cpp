@@ -1,4 +1,4 @@
-#include "grafo.hpp"
+#include "grafos/grafo.hpp"
 
 Grafo::Grafo(std::size_t quantidade) : vertices(quantidade)
 {

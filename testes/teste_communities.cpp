@@ -1,6 +1,6 @@
 // Testes do RF4 (comunidades dinâmicas).
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
-#include "communities.hpp"
+#include "grafos/communities.hpp"
 #include <cassert>
 #include <cstdio>
 #include <random>

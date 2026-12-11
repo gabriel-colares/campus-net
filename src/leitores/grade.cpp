@@ -1,8 +1,8 @@
-#include "leitores.hpp"
+#include "leitores/leitores.hpp"
 
 #include <utility>
 
-#include "arquivo.hpp"
+#include "leitores/arquivo.hpp"
 
 // Ao ler as ligações, todas as disciplinas já estão cadastradas.
 // Tempo esperado linear no arquivo; o índice de códigos usa O(d) espaço.

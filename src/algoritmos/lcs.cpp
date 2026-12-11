@@ -1,4 +1,4 @@
-#include "lcs.hpp"
+#include "algoritmos/lcs.hpp"
 
 #include <algorithm>
 

@@ -1,6 +1,6 @@
 // Testes do mergesort genérico.
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
-#include "merge_sort.hpp"
+#include "algoritmos/merge_sort.hpp"
 #include <cassert>
 #include <cstdio>
 #include <random>

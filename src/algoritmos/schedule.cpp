@@ -2,9 +2,9 @@
 // Referências e origem: ver schedule.hpp.
 // Autor: Eduardo Bandeira
 
-#include "schedule.hpp"
+#include "algoritmos/schedule.hpp"
 
-#include "merge_sort.hpp"
+#include "algoritmos/merge_sort.hpp"
 
 std::vector<Event> SelectMaxEvents(std::vector<Event> events) {
     // Ordena por término; no empate, quem começa antes vem primeiro. Assim um

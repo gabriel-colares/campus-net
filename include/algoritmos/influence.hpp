@@ -13,7 +13,7 @@
 
 #include <vector>
 
-#include "heap.hpp"
+#include "estruturas/heap.hpp"
 
 // Linha "S seguidor seguido" de relacoes.txt, com os alunos já como índices 0..n-1.
 struct Follow {

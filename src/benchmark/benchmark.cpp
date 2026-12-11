@@ -2,15 +2,15 @@
 // RF9 (parte do Eduardo): experimentos E1, E2 e E4. Ver benchmark.hpp.
 // Autor: Eduardo Bandeira
 
-#include "benchmark.hpp"
+#include "benchmark/benchmark.hpp"
 
 #include <cmath>
 #include <fstream>
 #include <random>
 
-#include "influence.hpp"
-#include "inversions.hpp"
-#include "union_find.hpp"
+#include "algoritmos/influence.hpp"
+#include "algoritmos/inversions.hpp"
+#include "estruturas/union_find.hpp"
 
 namespace {
 

@@ -1,11 +1,11 @@
-#include "lcs.hpp"
+#include "algoritmos/lcs.hpp"
 
 #include <cassert>
 #include <sstream>
 #include <string>
 #include <vector>
 
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
 int main()
 {

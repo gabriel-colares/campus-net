@@ -1,7 +1,7 @@
 // Testa se union_find.hpp pode ser usado com segurança pelos outros módulos.
 // Com o código original do vídeo este arquivo NÃO compila:
-#include "union_find.hpp"
-#include "union_find.hpp"   // acontece quando main.cpp e comunidades.hpp incluem o mesmo cabeçalho
+#include "estruturas/union_find.hpp"
+#include "estruturas/union_find.hpp"   // acontece quando main.cpp e comunidades.hpp incluem o mesmo cabeçalho
 #include <cstdio>
 #include <vector>
 

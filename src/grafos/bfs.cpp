@@ -1,4 +1,4 @@
-#include "bfs.hpp"
+#include "grafos/bfs.hpp"
 
 // A fila contém os vértices descobertos e ainda não explorados em ordem
 // não decrescente de distância. Cada vértice entra uma vez, ao ser descoberto.

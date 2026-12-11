@@ -1,11 +1,11 @@
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
 #include <sstream>
 #include <stdexcept>
 
-#include "bfs.hpp"
-#include "comum.hpp"
-#include "leitores.hpp"
+#include "grafos/bfs.hpp"
+#include "acoes/comum.hpp"
+#include "leitores/leitores.hpp"
 
 void consultarSeparacao(const std::string &pasta, std::istream &entrada, std::ostream &saida)
 {

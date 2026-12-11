@@ -1,6 +1,6 @@
 // Testes do RF8 (inversões entre rankings).
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
-#include "inversions.hpp"
+#include "algoritmos/inversions.hpp"
 #include <cassert>
 #include <cstdio>
 #include <random>

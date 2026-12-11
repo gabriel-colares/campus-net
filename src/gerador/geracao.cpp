@@ -1,6 +1,6 @@
-#include "geracao.hpp"
+#include "gerador/geracao.hpp"
 
-#include "indice.hpp"
+#include "estruturas/indice.hpp"
 
 // Cada palavra é sorteada no mesmo vocabulário. Tempo e espaço O(palavras).
 std::vector<std::string> gerarPerfil(int palavras, char prefixo, std::mt19937 &gerador)

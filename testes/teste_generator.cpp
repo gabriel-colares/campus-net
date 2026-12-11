@@ -1,11 +1,11 @@
 // Testes dos cinco formatos produzidos pelo gerador de instâncias.
 // Os arquivos gerados precisam ser aceitos pelo leitor do projeto (carregarDados).
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
-#include "dfs.hpp"
-#include "geracao.hpp"
-#include "generator.hpp"
-#include "influence.hpp"
-#include "leitores.hpp"
+#include "grafos/dfs.hpp"
+#include "gerador/geracao.hpp"
+#include "gerador/generator.hpp"
+#include "algoritmos/influence.hpp"
+#include "leitores/leitores.hpp"
 #include <cassert>
 #include <cstdio>
 #include <filesystem>

@@ -1,6 +1,6 @@
 // Testes das opções 4, 5, 7 e 8 do menu, com os arquivos de dados/.
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 #include <cassert>
 #include <cstdio>
 #include <filesystem>

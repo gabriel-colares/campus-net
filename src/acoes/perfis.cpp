@@ -1,12 +1,12 @@
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
 #include <algorithm>
 #include <sstream>
 #include <stdexcept>
 
-#include "comum.hpp"
-#include "lcs.hpp"
-#include "leitores.hpp"
+#include "acoes/comum.hpp"
+#include "algoritmos/lcs.hpp"
+#include "leitores/leitores.hpp"
 
 struct PerfilSemelhante
 {

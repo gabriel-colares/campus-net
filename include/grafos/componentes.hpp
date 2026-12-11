@@ -3,7 +3,7 @@
 
 #include <vector>
 
-#include "grafo.hpp"
+#include "grafos/grafo.hpp"
 
 // No grafo de amizades, cada aresta é representada por dois arcos.
 // rotulos[i] é o índice da raiz da DFS do componente que contém o vértice i.

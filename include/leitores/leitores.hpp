@@ -4,9 +4,9 @@
 #include <string>
 #include <vector>
 
-#include "arquivo.hpp"
-#include "grafo.hpp"
-#include "indice.hpp"
+#include "leitores/arquivo.hpp"
+#include "grafos/grafo.hpp"
+#include "estruturas/indice.hpp"
 
 struct Aluno
 {

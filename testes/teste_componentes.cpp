@@ -1,9 +1,9 @@
-#include "componentes.hpp"
+#include "grafos/componentes.hpp"
 
 #include <cassert>
 #include <vector>
 
-#include "communities.hpp"
+#include "grafos/communities.hpp"
 
 int main()
 {

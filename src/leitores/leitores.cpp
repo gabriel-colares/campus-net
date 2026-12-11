@@ -1,6 +1,6 @@
-#include "leitores.hpp"
+#include "leitores/leitores.hpp"
 
-#include "arquivo.hpp"
+#include "leitores/arquivo.hpp"
 
 DadosCampus carregarDados(const std::string &pasta)
 {

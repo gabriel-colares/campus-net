@@ -2,11 +2,11 @@
 // Referências e origem: ver communities.hpp.
 // Autor: Eduardo Bandeira
 
-#include "communities.hpp"
+#include "grafos/communities.hpp"
 
 #include <cstddef>
 
-#include "merge_sort.hpp"
+#include "algoritmos/merge_sort.hpp"
 
 namespace {
 

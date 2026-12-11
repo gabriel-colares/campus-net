@@ -3,12 +3,12 @@
 // Implementação escrita com auxílio de IA (Claude, Anthropic); revisada pelo autor.
 // Autor: Eduardo Bandeira
 
-#include "generator.hpp"
+#include "gerador/generator.hpp"
 
 #include <stdexcept>
 #include <string>
 
-#include "indice.hpp"
+#include "estruturas/indice.hpp"
 
 namespace {
 

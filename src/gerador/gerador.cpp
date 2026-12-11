@@ -5,8 +5,8 @@
 #include <limits>
 #include <stdexcept>
 
-#include "geracao.hpp"
-#include "generator.hpp"
+#include "gerador/geracao.hpp"
+#include "gerador/generator.hpp"
 
 template <typename Inteiro>
 static bool lerQuantidade(const std::string &texto, Inteiro &valor)

@@ -1,4 +1,4 @@
-#include "componentes.hpp"
+#include "grafos/componentes.hpp"
 
 // A pilha contém vértices já rotulados cujas listas ainda serão exploradas.
 // Marcar na inserção garante que cada vértice entre na pilha uma única vez.

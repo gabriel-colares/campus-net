@@ -1,8 +1,8 @@
 #include <iostream>
 #include <string>
 
-#include "actions.hpp"
-#include "benchmark.hpp"
+#include "acoes/actions.hpp"
+#include "benchmark/benchmark.hpp"
 #include "menu.hpp"
 
 int main(int argc, char *argv[])

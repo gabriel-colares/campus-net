@@ -1,10 +1,10 @@
 // Ação original de Eduardo Bandeira.
 
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
-#include "comum.hpp"
-#include "inversions.hpp"
-#include "leitores.hpp"
+#include "acoes/comum.hpp"
+#include "algoritmos/inversions.hpp"
+#include "leitores/leitores.hpp"
 
 void RunRankings(const std::string& dataDir, std::istream& in, std::ostream& out) {
     DadosCampus dados;

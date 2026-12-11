@@ -1,9 +1,9 @@
-#include "benchmark.hpp"
+#include "benchmark/benchmark.hpp"
 
 #include <random>
 
-#include "geracao.hpp"
-#include "lcs.hpp"
+#include "gerador/geracao.hpp"
+#include "algoritmos/lcs.hpp"
 
 // Com vocabulários disjuntos, cada caso não vazio abre dois ramos.
 // Para dois perfis de tamanho n, as folhas são C(2n,n) e o total é 2*C(2n,n)-1.

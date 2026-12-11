@@ -1,11 +1,11 @@
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
 #include <sstream>
 #include <stdexcept>
 
-#include "comum.hpp"
-#include "dfs.hpp"
-#include "leitores.hpp"
+#include "acoes/comum.hpp"
+#include "grafos/dfs.hpp"
+#include "leitores/leitores.hpp"
 
 static void exibirCodigosDisciplinas(std::ostream &saida, const std::vector<Disciplina> &disciplinas,
                             const std::vector<int> &indices, const char *separador)

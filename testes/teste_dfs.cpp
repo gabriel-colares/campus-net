@@ -1,11 +1,11 @@
-#include "dfs.hpp"
+#include "grafos/dfs.hpp"
 
 #include <cassert>
 #include <sstream>
 #include <string>
 #include <vector>
 
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
 int main()
 {

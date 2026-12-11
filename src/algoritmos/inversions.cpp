@@ -2,11 +2,11 @@
 // Referências e origem: ver inversions.hpp.
 // Autor: Eduardo Bandeira
 
-#include "inversions.hpp"
+#include "algoritmos/inversions.hpp"
 
 #include <cstddef>
 
-#include "merge_sort.hpp"
+#include "algoritmos/merge_sort.hpp"
 
 long long CountInversions(const std::vector<int>& seq) {
     std::vector<int> copy(seq);  // o mergesort ordena no lugar; preserva a entrada

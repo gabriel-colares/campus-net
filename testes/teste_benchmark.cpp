@@ -1,7 +1,7 @@
 // Testes do benchmark (RF9, experimentos E1 a E4).
 // Usa tamanhos pequenos: aqui só se confere o formato do CSV e as contas,
 // não os tempos.
-#include "benchmark.hpp"
+#include "benchmark/benchmark.hpp"
 #include <cassert>
 #include <cmath>
 #include <cstdio>

@@ -2,9 +2,9 @@
 // Referências e origem: ver influence.hpp.
 // Autor: Eduardo Bandeira
 
-#include "influence.hpp"
+#include "algoritmos/influence.hpp"
 
-#include "merge_sort.hpp"
+#include "algoritmos/merge_sort.hpp"
 
 namespace {
 

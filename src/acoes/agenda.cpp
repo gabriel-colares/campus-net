@@ -1,10 +1,10 @@
 // Ação original de Eduardo Bandeira.
 
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
-#include "comum.hpp"
-#include "leitores.hpp"
-#include "schedule.hpp"
+#include "acoes/comum.hpp"
+#include "leitores/leitores.hpp"
+#include "algoritmos/schedule.hpp"
 
 // Minutos desde 00:00 em "HH:MM".
 static std::string Clock(int minutes) {

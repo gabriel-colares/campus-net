@@ -1,9 +1,9 @@
-#include "leitores.hpp"
+#include "leitores/leitores.hpp"
 
 #include <utility>
 
-#include "arquivo.hpp"
-#include "indice.hpp"
+#include "leitores/arquivo.hpp"
+#include "estruturas/indice.hpp"
 
 static bool dataValida(const std::string &data)
 {

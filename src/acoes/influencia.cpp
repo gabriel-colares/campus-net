@@ -1,13 +1,13 @@
 // Ação original de Eduardo Bandeira.
 
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
 #include <sstream>
 
-#include "comum.hpp"
-#include "influence.hpp"
-#include "leitores.hpp"
-#include "merge_sort.hpp"
+#include "acoes/comum.hpp"
+#include "algoritmos/influence.hpp"
+#include "leitores/leitores.hpp"
+#include "algoritmos/merge_sort.hpp"
 
 // Índices dos alunos em ordem crescente de id original (mergesort, O(n lg n)).
 // O RF5 trabalha nessa ordem: assim, desempatar pelo menor índice é o mesmo que

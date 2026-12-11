@@ -3,7 +3,7 @@
 
 #include <vector>
 
-#include "grafo.hpp"
+#include "grafos/grafo.hpp"
 
 struct ResultadoDfs
 {

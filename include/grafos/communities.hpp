@@ -17,7 +17,7 @@
 #include <string>
 #include <vector>
 
-#include "union_find.hpp"
+#include "estruturas/union_find.hpp"
 
 // Amizade "A a b AAAA-MM-DD" de relacoes.txt.
 struct Friendship {

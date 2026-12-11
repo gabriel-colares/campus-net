@@ -1,6 +1,6 @@
 // Testes do heap mínimo indexado e do heapsort genérico.
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
-#include "heap.hpp"
+#include "estruturas/heap.hpp"
 #include <cassert>
 #include <cstdio>
 #include <random>

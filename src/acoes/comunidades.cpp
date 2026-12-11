@@ -1,11 +1,11 @@
 // Ação original de Eduardo Bandeira.
 
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
-#include "comum.hpp"
-#include "communities.hpp"
-#include "componentes.hpp"
-#include "leitores.hpp"
+#include "acoes/comum.hpp"
+#include "grafos/communities.hpp"
+#include "grafos/componentes.hpp"
+#include "leitores/leitores.hpp"
 
 void RunCommunities(const std::string& dataDir, std::istream& in, std::ostream& out) {
     DadosCampus dados;

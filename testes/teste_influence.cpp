@@ -1,6 +1,6 @@
 // Testes do RF5 (alunos mais influentes).
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
-#include "influence.hpp"
+#include "algoritmos/influence.hpp"
 #include <cassert>
 #include <cstdio>
 #include <random>

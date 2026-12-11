@@ -2,7 +2,7 @@
 // Rodar: cmake --build build && ctest --test-dir build --output-on-failure
 // Com o código original do vídeo este arquivo NÃO compila: os métodos são privados,
 // union_set devolve void e não existem NumSets, LargestSet e SetSize.
-#include "union_find.hpp"
+#include "estruturas/union_find.hpp"
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>

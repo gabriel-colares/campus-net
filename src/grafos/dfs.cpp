@@ -1,4 +1,4 @@
-#include "dfs.hpp"
+#include "grafos/dfs.hpp"
 
 #include <algorithm>
 #include <utility>

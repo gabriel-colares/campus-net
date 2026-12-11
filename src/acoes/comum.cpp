@@ -1,9 +1,9 @@
-#include "comum.hpp"
+#include "acoes/comum.hpp"
 
 #include <sstream>
 #include <stdexcept>
 
-#include "leitores.hpp"
+#include "leitores/leitores.hpp"
 
 // Mostra o prompt e lê uma linha. Devolve false se a entrada terminar.
 bool AskLine(std::istream& in, std::ostream& out, const std::string& prompt, std::string& line) {

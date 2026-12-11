@@ -1,7 +1,7 @@
-#include "actions.hpp"
+#include "acoes/actions.hpp"
 
-#include "comum.hpp"
-#include "leitores.hpp"
+#include "acoes/comum.hpp"
+#include "leitores/leitores.hpp"
 
 void consultarRede(const std::string &pasta, std::istream &entrada, std::ostream &saida)
 {
