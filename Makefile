@@ -1,5 +1,6 @@
 PRESET ?= release
 DIR ?= build/$(PRESET)
+DADOS ?= dados
 
 .NOTPARALLEL:
 .PHONY: all build run test clean configurar
@@ -10,7 +11,7 @@ build: configurar
 
 run:
 	@test -x ./$(DIR)/CampusNet || make build
-	./$(DIR)/CampusNet
+	./$(DIR)/CampusNet "$(DADOS)"
 
 test: configurar
 	cmake --build $(DIR)
