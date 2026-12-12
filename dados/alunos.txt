@@ -1,4 +1,4 @@
-12
+16
 0 Amarildo_da_Silva_Chagas_Júnior Ciencia_da_Computacao 3
 1 Ana_Beatriz_Sotero_Mendonça Ciencia_da_Computacao 3
 2 Antonio_Kassio_Aragão_da_Cunha Ciencia_da_Computacao 3
@@ -11,6 +11,10 @@
 9 Marcus_Vinícius_Bastos_de_Siqueira Ciencia_da_Computacao 3
 10 Raimundo_Nonato_Carvalho_de_Araujo Ciencia_da_Computacao 3
 11 Victoria_Yasmim_Miranda_Maciel Ciencia_da_Computacao 3
+20 Lia_Figueira Ciencia_da_Computacao 1
+24 Caio_Ponte Ciencia_da_Computacao 5
+30 Nina_Lago Ciencia_da_Computacao 7
+42 Rui_Vale Ciencia_da_Computacao 2
 0 programacao grafos algoritmos engenharia pesquisa
 1 programacao dados inteligencia artificial pesquisa
 2 redes seguranca programacao sistemas distribuidos
@@ -23,3 +27,7 @@
 9 inteligencia artificial dados algoritmos pesquisa
 10 sistemas operacionais redes seguranca programacao
 11 design mobile acessibilidade interfaces programacao
+20 compiladores linguagens testes software
+24 compiladores linguagens testes software
+30 robotica eletronica sensores automacao
+42

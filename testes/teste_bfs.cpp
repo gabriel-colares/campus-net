@@ -27,12 +27,14 @@ int main()
   assert(resultado.alunosADistancia(-1).empty());
   assert(buscaEmLargura(amizades, 6).alunosADistancia(1).empty());
 
-  std::istringstream entrada("c 0 4\nd 0 2\nd 0 -1\nc 0 99\n\n");
+  std::istringstream entrada("c 0 4\nd 0 2\nc 0 42\nd 42 1\nd 0 -1\nc 0 99\n\n");
   std::ostringstream saida;
   consultarSeparacao("dados", entrada, saida);
   const std::string texto = saida.str();
   assert(texto.find("Graus: 4\nCadeia: 0 -> 1 -> 2 -> 3 -> 4") != std::string::npos);
   assert(texto.find("Alunos a 2 grau(s) de 0: 2\n") != std::string::npos);
+  assert(texto.find("Não há cadeia de amigos entre 0 e 42.") != std::string::npos);
+  assert(texto.find("Nenhum aluno a 1 grau(s) de 42.") != std::string::npos);
   assert(texto.find("A distância deve ser maior ou igual a zero.") != std::string::npos);
   assert(texto.find("Aluno com ID 99 não encontrado.") != std::string::npos);
 }

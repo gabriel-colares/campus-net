@@ -29,7 +29,7 @@ int main()
   assert(similaridadeLcs(0, 0, b.size()) == 0.0);
   assert(similaridadeLcs(0, a.size(), 0) == 0.0);
 
-  std::istringstream entrada("c 0 5\nt 0\nc 0 999\n\n");
+  std::istringstream entrada("c 0 5\nt 0\nc 20 24\nc 20 42\nc 0 999\n\n");
   std::ostringstream saida;
   consultarSimilaridade("dados", entrada, saida);
   const std::string texto = saida.str();
@@ -42,5 +42,9 @@ int main()
   const auto quinto = texto.find("  5. 8 (");
   assert(primeiro < segundo && segundo < terceiro && terceiro < quarto && quarto < quinto);
   assert(quinto != std::string::npos && texto.find("  6. ") == std::string::npos);
+  assert(texto.find("Subsequência comum (4 palavras): compiladores linguagens testes software\n"
+                    "Similaridade: 1\n") != std::string::npos);
+  assert(texto.find("Subsequência comum (0 palavras): nenhuma\n"
+                    "Similaridade: 0\n") != std::string::npos);
   assert(texto.find("Aluno com ID 999 não encontrado.") != std::string::npos);
 }
