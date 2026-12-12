@@ -1,20 +1,46 @@
-16
-0 Amarildo_da_Silva_Chagas_Júnior Ciencia_da_Computacao 3
-1 Ana_Beatriz_Sotero_Mendonça Ciencia_da_Computacao 3
-2 Antonio_Kassio_Aragão_da_Cunha Ciencia_da_Computacao 3
-3 Breno_Daniel_Barboza_Ribeiro Ciencia_da_Computacao 3
-4 Eduardo_Bandeira_Oliveira Ciencia_da_Computacao 3
+42
+0 Amarildo_da_Silva_Chagas_Júnior Ciencia_da_Computacao 2
+1 Ana_Beatriz_Sotero_Mendonça Sistemas_de_Informacao 4
+2 Antonio_Kassio_Aragão_da_Cunha Redes_de_Computadores 2
+3 Breno_Daniel_Barboza_Ribeiro Ciencia_da_Computacao 5
+4 Eduardo_Bandeira_Oliveira Sistemas_de_Informacao 6
 5 Gabriel_Soares_Colares Ciencia_da_Computacao 3
-6 Júlia_Collier_dos_Santos Ciencia_da_Computacao 3
-7 Júlio_César_Sampaio_Maricaua Ciencia_da_Computacao 3
-8 Luiz_Pablo_Bezerra_da_Silva Ciencia_da_Computacao 3
-9 Marcus_Vinícius_Bastos_de_Siqueira Ciencia_da_Computacao 3
-10 Raimundo_Nonato_Carvalho_de_Araujo Ciencia_da_Computacao 3
-11 Victoria_Yasmim_Miranda_Maciel Ciencia_da_Computacao 3
+6 Júlia_Collier_dos_Santos Design_Digital 1
+7 Júlio_César_Sampaio_Maricaua Engenharia_de_Computacao 8
+8 Luiz_Pablo_Bezerra_da_Silva Redes_de_Computadores 5
+9 Marcus_Vinícius_Bastos_de_Siqueira Ciencia_da_Computacao 7
+10 Raimundo_Nonato_Carvalho_de_Araujo Redes_de_Computadores 4
+11 Victoria_Yasmim_Miranda_Maciel Design_Digital 5
 20 Lia_Figueira Ciencia_da_Computacao 1
 24 Caio_Ponte Ciencia_da_Computacao 5
-30 Nina_Lago Ciencia_da_Computacao 7
+30 Nina_Lago Engenharia_de_Computacao 9
 42 Rui_Vale Ciencia_da_Computacao 2
+43 Alessandro_Silva_Lemos Redes_de_Computadores 1
+44 Andre_Silva_dos_Santos Sistemas_de_Informacao 3
+45 Bruna_Goncalves_Ribeiro Sistemas_de_Informacao 2
+46 Bruno_Werlley_Barroso_de_Sousa Ciencia_da_Computacao 4
+47 Cássio_Roberth_Soares Engenharia_de_Computacao 5
+48 Chrysthyan_Matheus_Araújo_Rebelo Ciencia_da_Computacao 2
+49 Davi_Castelo_Branco_do_Nascimento Redes_de_Computadores 3
+50 Eric_Gabriel_Aguiar_de_Alencar Ciencia_da_Computacao 6
+51 Gabriel_Frazão_da_Silva Redes_de_Computadores 6
+52 Gabriele_dos_Santos_da_Silva Design_Digital 2
+53 Guilherme_Martins_da_Silva Sistemas_de_Informacao 7
+54 Hamilton_Isac_Moreira_da_Silva Engenharia_de_Computacao 10
+55 Jailane_Barboza_da_Silva Design_Digital 3
+56 Jannely_Cristina_dos_Santos_Balieiro Sistemas_de_Informacao 1
+57 Jéssica_Belém_Melo Ciencia_da_Computacao 8
+58 Lírio_Augustus_Prestes_de_Oliveira Ciencia_da_Computacao 5
+59 Manuela_Passos_Azrak Design_Digital 4
+60 Marcos_Vinicius_Almeida_Gonzaga Ciencia_da_Computacao 6
+61 Maria_Elisa_Lima_França Sistemas_de_Informacao 8
+62 Mario_Silva_de_Oliveira_Junior Redes_de_Computadores 4
+63 Matheus_Barreto_de_Oliveira Ciencia_da_Computacao 7
+64 Miguel_Jose_Pantoja_e_Sa Sistemas_de_Informacao 5
+65 Ryan_Herminio_Michiles_Lima Design_Digital 6
+66 Thayssa_Cristina_de_Souza_e_Silva Ciencia_da_Computacao 1
+67 Thiago_William_Serrão_de_Souza Engenharia_de_Computacao 6
+68 Vinicius_de_Lima_Pereira Ciencia_da_Computacao 8
 0 programacao grafos algoritmos engenharia pesquisa
 1 programacao dados inteligencia artificial pesquisa
 2 redes seguranca programacao sistemas distribuidos
@@ -31,3 +57,29 @@
 24 compiladores linguagens testes software
 30 robotica eletronica sensores automacao
 42
+43 automacao python monitoramento infraestrutura linux
+44 python visualizacao dados planilhas estatistica
+45 modelagem dados sql paineis planejamento
+46 jogos simulacao fisica cplusplus competicao
+47 robotica eletronica sensores automacao prototipos
+48 cplusplus compiladores linguagens testes software
+49 redes roteamento linux seguranca monitoramento
+50 processamento imagem visao camera classificacao
+51 linux containers servidores virtualizacao observabilidade
+52 design acessibilidade interfaces prototipos tipografia
+53 banco dados sql consultas desempenho
+54 eletronica sensores microcontroladores automacao embarcados
+55 educacao design oficinas inclusao comunicacao
+56 requisitos atendimento processos documentacao equipes
+57 privacidade criptografia seguranca auditoria software
+58 linguagens compiladores expressoes tradutores ferramentas
+59 design acessibilidade interfaces prototipos usabilidade
+60 testes software integracao qualidade manutencao
+61 dados estatistica visualizacao mapas dados_abertos
+62 redes roteamento virtualizacao linux servidores
+63 inteligencia artificial aprendizado modelos explicabilidade
+64 sql dados paineis indicadores processos
+65 mobile interfaces acessibilidade aplicativos offline
+66 logica matematica desafios olimpíadas monitoria
+67 robotica sensores simulacao controle prototipos
+68 sistemas distribuidos mensageria disponibilidade observabilidade

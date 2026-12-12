@@ -48,10 +48,10 @@ int main(int, char* argv[]) {
     std::ostringstream out4;
     RunCommunities(kData, in4, out4);
     std::string s4 = out4.str();
-    assert(Has(s4, "2026-02: 14 comunidades, a maior com 3 alunos"));
-    assert(Has(s4, "2026-04: 11 comunidades, a maior com 6 alunos"));
-    assert(Has(s4, "2026-08: 5 comunidades, a maior com 12 alunos"));
-    assert(Has(s4, "2026-09: 3 comunidades, a maior com 12 alunos"));
+    assert(Has(s4, "2026-02: 40 comunidades, a maior com 3 alunos"));
+    assert(Has(s4, "2026-04: 37 comunidades, a maior com 6 alunos"));
+    assert(Has(s4, "2026-08: 31 comunidades, a maior com 12 alunos"));
+    assert(Has(s4, "2026-09: 29 comunidades, a maior com 12 alunos"));
     assert(Has(s4, "Sim: Amarildo da Silva Chagas Júnior (0) e Victoria Yasmim Miranda Maciel (11) estão"));
     assert(Has(s4, "Sim: Lia Figueira (20) e Nina Lago (30) estão"));
     assert(Has(s4, "Rui Vale (42) não estão na mesma comunidade"));
@@ -77,7 +77,7 @@ int main(int, char* argv[]) {
     std::istringstream in5b("50\n\n");
     std::ostringstream out5b;
     RunInfluence(kData, in5b, out5b);
-    assert(Has(out5b.str(), "mostrando todos os 16") && Has(out5b.str(), "Top-16 alunos"));
+    assert(Has(out5b.str(), "mostrando todos os 42") && Has(out5b.str(), "Top-42 alunos"));
 
     // RF7: agenda máxima.
     std::ostringstream out7;
@@ -119,13 +119,13 @@ int main(int, char* argv[]) {
     std::ostringstream outIds4;
     RunCommunities(ids, inIds4, outIds4);
     std::string t4 = outIds4.str();
-    assert(Has(t4, "2026-08: 5 comunidades, a maior com 12 alunos"));
+    assert(Has(t4, "2026-08: 31 comunidades, a maior com 12 alunos"));
     assert(Has(t4, "(confere)"));
     assert(Has(t4, "Sim: Amarildo da Silva Chagas Júnior (111) e Victoria Yasmim Miranda Maciel (100) estão"));
     assert(Has(t4, "Entrada inválida"));  // 0 e 11 não são mais ids cadastrados
 
     // RF5: mesmo Top-3; no empate (0 seguidores), o menor id original vem primeiro.
-    std::istringstream inIds5("16\ns 111 109\n\n");
+    std::istringstream inIds5("42\ns 111 109\n\n");
     std::ostringstream outIds5;
     RunInfluence(ids, inIds5, outIds5);
     std::string t5 = outIds5.str();
@@ -133,8 +133,8 @@ int main(int, char* argv[]) {
     assert(Has(t5, "3. Antonio Kassio Aragão da Cunha (109) - 3 seguidores"));
     assert(Has(t5, "4. Caio Ponte (87) - 2 seguidores"));
     assert(Has(t5, "5. Lia Figueira (91) - 2 seguidores"));
-    assert(Has(t5, "9. Raimundo Nonato Carvalho de Araujo (101) - 0 seguidores"));
-    assert(Has(t5, "16. Amarildo da Silva Chagas Júnior (111) - 0 seguidores"));
+    assert(Has(t5, "35. Raimundo Nonato Carvalho de Araujo (101) - 0 seguidores"));
+    assert(Has(t5, "42. Amarildo da Silva Chagas Júnior (111) - 0 seguidores"));
     assert(Has(t5, "Amarildo da Silva Chagas Júnior (111) já segue Antonio Kassio Aragão da Cunha (109)"));
 
     // RF8: os mesmos resultados com os ids novos.

@@ -22,13 +22,16 @@ Computação do IFAM Campus Manaus Centro (2025, seção 12, pp. 39–42).
 São 46 componentes e 44 pré-requisitos. As três posições de optativas
 (`OPT1`, `OPT2` e `OPT3`) aparecem como na matriz.
 
+Na base de demonstração, cursos, períodos, perfis, rankings e relações
+dos alunos são dados de exemplo.
+
 | Opção | Caso para testar |
 | --- | --- |
 | 1–2 | Consulte o aluno `42`, sem amizades nem seguidores. `c 0 4` encontra uma cadeia de quatro graus; `c 0 42` não encontra caminho. |
 | 3 | Consulte `ATP` (sem pré-requisitos), `PAA` (diretos e indiretos) e `TCC` (quatro diretos). A suíte cobre também grade vazia e ciclos. |
-| 4 | Compare `20 30` e `0 42`; em setembro restam três comunidades. |
+| 4 | Compare `20 30` e `0 42`; em setembro restam 29 comunidades, incluindo os alunos sem amizades. |
 | 5 | Use `K = 4`: `20` vence o empate com `24`. Após `s 42 24`, `24` entra no Top-4. |
-| 6 | `c 20 24` compara perfis idênticos; `c 20 42` compara com um perfil vazio. |
+| 6 | `c 20 24` compara perfis idênticos; `c 20 42` compara com um perfil vazio; `c 52 59` encontra quatro palavras em comum. |
 | 7 | A agenda seleciona 9 de 14 eventos. Abertura e Credenciamento terminam no mesmo horário. |
 | 8 | Compare `0 20` (0 inversões), `0 24` (1), `0 30` (45) e `0 42` (conjuntos de itens diferentes). |
 | 9 | O benchmark usa instâncias próprias e grava `benchmark.csv`. |
