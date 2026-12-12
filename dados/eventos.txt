@@ -1,0 +1,15 @@
+14
+0 480 540 Abertura_do_Campus
+1 510 570 Oficina_de_Cpp
+2 540 600 Palestra_de_Grafos
+3 570 660 Minicurso_de_Dados
+4 600 660 Seminario_de_IA
+5 660 720 Mesa_Redonda
+6 690 750 Oficina_de_Algoritmos
+7 720 780 Palestra_de_Seguranca
+8 780 840 Feira_de_Projetos
+9 840 900 Encerramento
+10 495 540 Credenciamento
+11 900 960 Clinica_de_Programacao
+12 930 990 Oficina_de_Robotica
+13 960 1020 Mostra_de_Extensao

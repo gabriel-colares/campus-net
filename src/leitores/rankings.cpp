@@ -1,9 +1,9 @@
-#include "leitores.hpp"
+#include "leitores/leitores.hpp"
 
 #include <utility>
 
-#include "arquivo.hpp"
-#include "indice.hpp"
+#include "leitores/arquivo.hpp"
+#include "estruturas/indice.hpp"
 
 // Cada ranking inserido tem um aluno cadastrado e itens únicos na ordem lida.
 // Tempo esperado linear no arquivo; espaço auxiliar O(n + maior ranking).

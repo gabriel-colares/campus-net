@@ -1,9 +1,9 @@
-#include "leitores.hpp"
+#include "leitores/leitores.hpp"
 
 #include <utility>
 
-#include "arquivo.hpp"
-#include "indice.hpp"
+#include "leitores/arquivo.hpp"
+#include "estruturas/indice.hpp"
 
 // Cada evento inserido tem ID único e um intervalo válido.
 // Tempo esperado linear no arquivo; espaço auxiliar O(k).
