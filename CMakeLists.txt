@@ -106,6 +106,7 @@ add_test(NAME teste_lcs COMMAND teste_lcs)
 add_executable(teste_generator testes/teste_generator.cpp)
 add_test(NAME teste_generator COMMAND teste_generator)
 
-# Estes testes leem dados/ diretamente da raiz do projeto.
-set_tests_properties(teste_actions teste_grafos_campus teste_bfs teste_dfs teste_lcs
+# Todos os testes podem usar caminhos relativos à raiz do projeto.
+get_property(TESTES DIRECTORY PROPERTY TESTS)
+set_tests_properties(${TESTES}
   PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

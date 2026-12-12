@@ -15,13 +15,14 @@
 #include <string>
 #include <vector>
 
-int main() {
+int main(int, char* argv[]) {
     // Alunos com ids que não são 0..n-1, como pode vir do gerador do Gabriel.
     const int n = 300;
     std::vector<int> ids;
     for (int i = 0; i < n; ++i) ids.push_back(1000 + 7 * i);
 
-    const std::string dir = "t_gerador";
+    const auto pastaBuild = std::filesystem::absolute(argv[0]).parent_path();
+    const std::string dir = (pastaBuild / "t_gerador").string();
     std::filesystem::create_directories(dir);
     // 1. Os cinco arquivos gerados são aceitos pelo leitor, com as quantidades pedidas.
     std::mt19937 rng(2026);
