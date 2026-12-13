@@ -206,6 +206,11 @@ bool RunBenchmark(const std::string& csvPath, std::ostream& log) {
     executarE3(csv, log, tamanhosLcs, repetitions, kSeed);
     log << "E4: inversões...\n";
     RunE4(csv, log, sizes, repetitions);
+    csv.close();
+    if (!csv) {
+        log << "Erro: falha ao gravar " << csvPath << '\n';
+        return false;
+    }
     log << "Resultados gravados em " << csvPath << '\n';
     return true;
 }

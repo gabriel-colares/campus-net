@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CampusNet VERSION 0.0.1 LANGUAGES CXX)
+project(campus-net VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -40,11 +40,11 @@ add_library(campusnet_core STATIC
 )
 target_include_directories(campusnet_core PUBLIC include)
 
-add_executable(CampusNet
+add_executable(campus-net
   src/main.cpp
   src/menu.cpp
 )
-target_link_libraries(CampusNet PRIVATE campusnet_core)
+target_link_libraries(campus-net PRIVATE campusnet_core)
 
 add_executable(gerador src/gerador/gerador.cpp)
 target_link_libraries(gerador PRIVATE campusnet_core)
