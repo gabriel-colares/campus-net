@@ -20,7 +20,7 @@
 
 O CampusNet é um programa de terminal em C++17 para analisar uma rede social acadêmica. O menu reúne consultas de amizades, seguidores e comunidades, verificação de pré-requisitos, comparação de perfis e rankings e seleção de eventos sem conflito.
 
-[Enunciado do Projeto B (PDF)](docs/enunciado-projeto-b.pdf) · [Proposta de modelagem (PDF)](docs/proposta-de-modelagem.pdf)
+[Enunciado do Projeto B (PDF)](docs/enunciado-projeto-b.pdf) · [Proposta de modelagem (PDF)](docs/proposta-de-modelagem.pdf) · [Relatório final (PDF)](docs/relatorio-final.pdf)
 
 ## Como executar
 
@@ -76,7 +76,7 @@ campus-net/
 ├── include/      # Cabeçalhos e estruturas
 ├── dados/        # Base de exemplo
 ├── testes/       # Testes automatizados
-├── docs/         # Enunciado, proposta de modelagem e GIF
+├── docs/         # Enunciado, proposta, relatório final e GIF
 ├── resultados/   # CSV e gráficos do benchmark
 └── DIARIO.md     # Diário de desenvolvimento
 ```
