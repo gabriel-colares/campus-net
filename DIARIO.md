@@ -26,3 +26,10 @@ Nós, Gabriel Soares Colares e Eduardo Bandeira Oliveira, reunimos neste diário
 | Eduardo | Preparei os resultados de E1, E2 e E4, unifiquei os leitores, registrei as sementes, implementei a geração de relações, eventos e rankings e preparei o roteiro e os slides. | As opções 4, 5 e 8 rejeitavam IDs que a opção 1 aceitava. Ao unificar a leitura, precisei também garantir que o Top-K continuasse desempatando pelo menor ID cadastrado, mesmo com os alunos em outra ordem no arquivo. | Usei o leitor compartilhado, mantive o desempate pelo ID original no RF5 e testei o menu com IDs invertidos. Também removi do CMake a referência ao leitor antigo. |
 
 **Eduardo:** Também troquei os nomes dos métodos do union-find e atualizei as chamadas nos testes no mesmo commit. Validei a mudança com o ctest.
+
+## 4ª semana: 13 e 14 de dezembro de 2026
+
+| Membro | O que fiz | Erro ou dificuldade | Como resolvi |
+| --- | --- | --- | --- |
+| Gabriel | Usei o DOCX de teoria e experimentos do Eduardo como base e complementei o [relatório final](docs/relatorio-final.pdf) com a modelagem, a análise de BFS e DFS, a comparação por LCS e a discussão de E3. Consolidei os quatro gráficos e atualizei o README e o diário. | Nenhum erro registrado. | — |
+| Eduardo | Escrevi o documento *CampusNet — Teoria e experimentos* (DOCX), com a análise teórica de comunidades, Top-K, agenda e inversões, e a discussão dos experimentos E1, E2 e E4. Também preparei os slides da apresentação. | Nenhum erro registrado. | — |
